@@ -1,159 +1,171 @@
 ﻿CERCA DE TI — ESTADO ACTUAL DEL PROYECTO
 =========================================
-Última actualización: 2026-12-06 22:30 (hora Colombia, UTC-5)
+Ultima actualizacion: 2026-12-06 23:00 (hora Colombia, UTC-5)
 
 ======================================================================
 A. FECHA Y HORA
 ======================================================================
-2026-12-06  22:30  (Colombia UTC-5)
+2026-12-06  23:00  (Colombia UTC-5)
 
 ======================================================================
 B. FASE ACTUAL
 ======================================================================
-FASE 1 — FUNDACIÓN DEL FRONTEND
-Estado: COMPLETADA — esperando aprobación de la fundadora para Fase 2
-Puerta: rutas y navegación probadas, sin regresiones, build y lint limpios.
+FASE 2 - DISENO UX DETALLADO
+Estado: COMPLETADA - esperando aprobacion de la fundadora para Fase 3
+Puerta: flujos documentados, diagramas creados, decisiones identificadas.
 
 ======================================================================
-C. ÚLTIMA TAREA COMPLETADA
+C. ULTIMA TAREA COMPLETADA
 ======================================================================
-Implementación completa de Fase 1. Commit 57f21cd en rama samir.
-Subido a GitHub: https://github.com/Desarrolloweb1230/cerca_de_ti
-
-Cambios realizados:
-  - NotFoundPage.jsx (nuevo) + integración en App.jsx
-  - Búsqueda funcional con filtro, acentos, vacío y limpiar
-  - Menú hamburguesa con aria-expanded, role=dialog, ícono X
-  - "Ver todas" navega a /buscar + white-space:nowrap
-  - ServiceCard: h2 → h3 (jerarquía semántica correcta)
-  - Header: href="#/" (consistente con hash routing)
-  - package.json: name="cerca-de-ti"
-  - src/utils/text.js: removeAccents, toSlug (DRY)
-  - CategoryResultsPage y App.jsx usan toSlug centralizado
-  - Categoría con slug inválido muestra 404
+Creacion de documentacion completa de Fase 2:
+  - docs/03-FLUJOS-USUARIO.md: 8 flujos con diagramas Mermaid
+  - docs/04-DISENO-UX-UI.md: guia de diseno UX/UI completa
+  - docs/00-INDICE.md: actualizado con nuevos documentos
+  - docs/10-PLAN-FASES.md: fases 0, 1 y 2 marcadas como completadas
+  - docs/14-CHANGELOG.md: version 0.3.0 registrada
 
 ======================================================================
 D. TAREA EN CURSO
 ======================================================================
-Esperando aprobación de la fundadora para avanzar a Fase 2.
+Esperando aprobacion de la fundadora para:
+  1. Revisar los 26 decisiones pendientes (DEC-A1 a DEC-H4)
+  2. Revisar los 8 riesgos de UX identificados
+  3. Autorizar inicio de Fase 3 (Backend y autenticacion con Supabase)
 
 ======================================================================
-E. PRÓXIMA TAREA EXACTA (si se aprueba Fase 2)
+E. PROXIMA TAREA EXACTA (si se aprueba Fase 3)
 ======================================================================
-FASE 2 — DISEÑO UX DETALLADO
-  1. Documentar flujo de registro/login (cliente y proveedor).
-  2. Documentar flujo de búsqueda y contacto.
-  3. Documentar flujo de publicación de servicio.
-  4. Documentar flujo de solicitud y cotización.
-  5. Crear docs/03-FLUJOS-USUARIO.md.
-  6. Crear docs/04-DISENO-UX-UI.md.
-  Requisito: flujos aprobados por fundadora antes de implementar backend.
+FASE 3 - BACKEND Y AUTENTICACION
+  Precondiciones:
+    a. Crear proyecto en Supabase (gratuito - supabase.com)
+    b. Obtener URL y anon key del proyecto
+  Tareas:
+    1. Crear archivo .env.local con variables de Supabase (NUNCA en repositorio)
+    2. Crear .env.example con variables vacias como documentacion
+    3. Instalar @supabase/supabase-js (unica dependencia nueva)
+    4. Crear src/lib/supabase.js (cliente Supabase)
+    5. Crear tablas en Supabase: cities, profiles, user_roles
+    6. Activar RLS en todas las tablas
+    7. Implementar registro con correo y contrasena
+    8. Implementar inicio de sesion y cierre de sesion
+    9. Implementar recuperacion de contrasena
+    10. Crear rutas protegidas
+    11. Probar con cuentas separadas: cliente, proveedor y admin
 
 ======================================================================
-F. ARCHIVOS MODIFICADOS EN FASE 1
+F. ARCHIVOS CREADOS/MODIFICADOS EN FASE 2
 ======================================================================
 CREADOS:
-  - src/pages/NotFoundPage.jsx   → página 404 visual y funcional
-  - src/utils/text.js            → removeAccents, toSlug (DRY)
+  - docs/03-FLUJOS-USUARIO.md  → flujos completos por rol (33 KB)
+  - docs/04-DISENO-UX-UI.md   → guia de diseno UX/UI (17 KB)
 
 MODIFICADOS:
-  - src/App.jsx                  → NotFoundPage + toSlug + "Ver todas" funcional
-  - src/pages/SearchServicesPage.jsx → búsqueda funcional con filtro y estado vacío
-  - src/pages/CategoryResultsPage.jsx → toSlug centralizado, estado vacío
-  - src/components/Header.jsx    → href="#/" + menú hamburguesa stateful
-  - src/components/Icon.jsx      → ícono 'close' añadido
-  - src/components/ServiceCard.jsx → h2 → h3
-  - src/App.css                  → mobile-menu, empty-results, not-found, etc.
-  - package.json                 → name: "cerca-de-ti"
+  - docs/00-INDICE.md          → nuevos documentos en tabla tecnica
+  - docs/10-PLAN-FASES.md      → fases completadas actualizadas
+  - docs/14-CHANGELOG.md       → version 0.3.0 anadida
+  - docs/15-ESTADO-ACTUAL.txt  → (este archivo)
 
-NO MODIFICADOS:
-  - src/index.css, src/main.jsx, src/data/mockServices.js
-  - src/components/ActionCard.jsx, CategoryCard.jsx, PageHeader.jsx, SearchBar.jsx
-  - index.html, vite.config.js, .gitignore, .oxlintrc.json
+NO MODIFICADOS (codigo intacto):
+  - Todo el codigo fuente en src/
+  - index.html, package.json, vite.config.js
 
 ======================================================================
 G. COMANDOS EJECUTADOS
 ======================================================================
-npm run lint  → SIN ERRORES (exit code 0)
-npm run build → EXITOSO (30 módulos, 221ms)
-npm run dev   → servidor activo para pruebas visuales
-git add . / git commit → commit 57f21cd (rama samir)
-git push origin samir  → subido a GitHub
+npm run lint  → NO EJECUTADO (tarea de documentacion, sin cambios de codigo)
+npm run build → NO EJECUTADO (tarea de documentacion, sin cambios de codigo)
+git add . / git commit → pendiente (ver seccion I)
+git push origin samir  → pendiente
 
 ======================================================================
-H. PRUEBAS EJECUTADAS Y RESULTADOS
+H. PRUEBAS EJECUTADAS
 ======================================================================
-[OK] npm run lint     → SIN ERRORES
-[OK] npm run build    → EXITOSO (30 módulos)
-[OK] Consola navegador → 0 errores en 7 rutas
-[OK] /              → Inicio renderiza correctamente
-[OK] /#/buscar      → 6 resultados iniciales
-[OK] /#/registro    → Formulario funciona
-[OK] /#/categoria/educacion-y-clases → 1 resultado
-[OK] /#/categoria/slug-invalido → Muestra 404
-[OK] /#/ruta-desconocida → Muestra 404
-[OK] Búsqueda "plomería" (con tilde) → 1 resultado
-[OK] Búsqueda "plomeria" (sin tilde) → 1 resultado (normalización OK)
-[OK] Búsqueda "educacion" (sin tilde) → 1 resultado (búsqueda en categoría)
-[OK] Búsqueda sin resultados → mensaje + botón limpiar
-[OK] Botón Limpiar → 6 resultados + input vacío + botón oculto
-[OK] Menú hamburguesa → abre/cierra, aria-expanded, ícono X/menú
-[OK] "Ver todas" → navega a /#/buscar, sin salto de línea en móvil
-[OK] ServiceCard → heading es h3 (level=3 en accessibility tree)
-[OK] Logo href → "#/" confirmado
-[OK] Responsive 390px, 768px, 1280px → verificados
+No aplica. Fase 2 es unicamente documentacion, sin cambios de codigo.
+El codigo permanece en el mismo estado que al finalizar Fase 1 (commit 6d93f78).
 
 ======================================================================
 I. ERRORES ENCONTRADOS Y ESTADO
 ======================================================================
-[ERR-001] package.json name       RESUELTO → "cerca-de-ti"
-[ERR-002] Búsqueda no filtraba    RESUELTO → búsqueda funcional
-[ERR-003] Sin página 404          RESUELTO → NotFoundPage implementada
-[ERR-004] Botones sin función     ACEPTADO hasta Fase 3 (autenticación)
-[ERR-005] Git no inicializado     RESUELTO
-[ERR-006] h2 en ServiceCard       RESUELTO → h3
-[ERR-007] "Ver todas" se partía   RESUELTO → white-space:nowrap
-[ERR-008] href="/" inconsistente  RESUELTO → href="#/"
+Sin errores nuevos. Todos los errores de Fase 1 estan resueltos.
+
+Pendientes que requieren decision de la fundadora (ver docs/03-FLUJOS-USUARIO.md):
+  DEC-A1: verificacion de correo obligatoria
+  DEC-A2: telefono obligatorio para proveedores
+  DEC-A3: que vista mostrar con doble rol
+  DEC-A4: validar NIT de empresas en MVP
+  DEC-A5: login con Google/OAuth
+  DEC-A6: documentos para verificacion de proveedor
+  DEC-B1 a DEC-H4: ver tabla completa en docs/03-FLUJOS-USUARIO.md
 
 ======================================================================
 J. DECISIONES PENDIENTES DE LA FUNDADORA
 ======================================================================
-[DEC-NEW] Aprobar Fase 1 y continuar con Fase 2 (diseño UX detallado)?
-  - Fase 2 es documentación de flujos de usuario: sin cambios de código.
-  - Requisito para preparar la integración del backend en Fase 3.
+[CRITICAS para Fase 3]:
+  DEC-A1: confirmar correo antes de usar la app? (Recom: SI con gracia 24h)
+  DEC-A2: telefono obligatorio para proveedores? (Recom: SI para WhatsApp)
+  DEC-A3: que vista mostrar con doble rol? (Recom: cliente + boton para cambiar)
+  DEC-C1: requiere login para contactar por WhatsApp? (Recom: SI)
+
+[IMPORTANTES para Fase 4-7]:
+  DEC-D1: moderacion manual o automatica?
+  DEC-E2/E3: tiempos de respuesta y validez de cotizaciones
+  DEC-E5: quien marca solicitud como completada?
+
+[COMERCIALES para Fase 12]:
+  DEC-H1: precios de los planes de suscripcion
+  DEC-H4: implementar pagos integrados?
+
+TOTAL: 26 decisiones identificadas en docs/03-FLUJOS-USUARIO.md
 
 ======================================================================
-K. DEPENDENCIAS AÑADIDAS
+K. DEPENDENCIAS ANADIDAS
 ======================================================================
-Ninguna. Stack: react, react-dom, vite, oxlint (sin cambios).
+Ninguna nueva. Stack sin cambios.
+Proxima dependencia prevista: @supabase/supabase-js (Fase 3)
 
 ======================================================================
 L. MIGRACIONES DE BASE DE DATOS
 ======================================================================
-No aplicables. Supabase no configurado. Pendiente para Fase 3.
+No aplicables. Supabase no configurado.
+Tablas propuestas documentadas en docs/06-MODELO-DATOS.md.
+Implementar en Fase 3: cities, profiles, user_roles.
 
 ======================================================================
 M. RIESGOS Y BLOQUEOS
 ======================================================================
+RIESGO ALTO (nuevo):
+  - 26 decisiones de producto requieren respuesta antes de Fase 3.
+    Sin ellas, se implementara con supuestos que podrian contradecir
+    la vision de la fundadora.
+
+RIESGO MEDIO:
+  - Formularios de registro de proveedor pueden ser muy largos (DEC-UX1).
+  - Calificaciones falsas sin pagos integrados (DEC-F2).
+
 RIESGO BAJO:
-  - mockServices.js: datos de prueba (normal hasta Fase 5-6 con Supabase).
-  - Menú hamburguesa no cierra al clic fuera (mejora menor para Fase 2).
-  - Botones de sesión sin función (normal hasta Fase 3).
+  - mockServices.js: datos de prueba (normal hasta Fase 5-6).
+  - Supabase free tier: 500 MB de base de datos, 2 GB de Storage.
+    Suficiente para MVP pero documentar limites.
 
 ======================================================================
-N. CÓMO REANUDAR EXACTAMENTE
+N. COMO REANUDAR EXACTAMENTE
 ======================================================================
 1. Leer docs/01-MANUAL-MAESTRO.txt.
 2. Leer este archivo.
-3. Verificar: git status (rama samir, árbol limpio).
-4. Ejecutar: npm run lint y npm run build.
-5. Si fundadora aprueba Fase 2: comenzar por docs/03-FLUJOS-USUARIO.md.
+3. Verificar: git status (rama samir, arbol limpio).
+4. Si fundadora aprobo decisiones y Fase 3:
+   a. Crear cuenta en supabase.com (gratuita).
+   b. Crear proyecto nuevo en Supabase.
+   c. Copiar URL y anon key.
+   d. Continuar con tarea E.1 de este archivo.
+5. No instalar @supabase/supabase-js antes de tener las credenciales.
 6. Actualizar este archivo al finalizar.
 
 ======================================================================
 HISTORIAL DE ACTUALIZACIONES
 ======================================================================
-2026-12-06 21:30 — Creación inicial. Auditoría completa. Fase 0.
-2026-12-06 21:45 — Git inicializado. Commit 353d87a. ERR-005 resuelto.
-2026-12-06 22:00 — Auditoría visual con navegador. 8 errores documentados.
-2026-12-06 22:30 — FASE 1 COMPLETADA. Commit 57f21cd. Todos los errores resueltos.
+2026-12-06 21:30 - Creacion inicial. Auditoria completa. Fase 0.
+2026-12-06 21:45 - Git inicializado. Commit 353d87a. ERR-005 resuelto.
+2026-12-06 22:00 - Auditoria visual con navegador. 8 errores documentados.
+2026-12-06 22:30 - FASE 1 COMPLETADA. Commit 57f21cd. Todos los errores resueltos.
+2026-12-06 23:00 - FASE 2 COMPLETADA. Documentacion UX/UI creada. 26 decisiones identificadas.

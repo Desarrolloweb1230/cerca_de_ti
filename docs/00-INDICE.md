@@ -24,6 +24,8 @@ Todos los documentos se encuentran en la carpeta `/docs`. Este índice es el pun
 | [05-ARQUITECTURA.md](./05-ARQUITECTURA.md) | Estructura del proyecto, decisiones técnicas y diagramas | IMPLEMENTADO PARCIAL |
 | [06-MODELO-DATOS.md](./06-MODELO-DATOS.md) | Tablas, relaciones, índices y políticas RLS | PROPUESTO |
 | [10-PLAN-FASES.md](./10-PLAN-FASES.md) | Etapas de desarrollo, dependencias y puertas de aprobación | ACTIVO |
+| [03-FLUJOS-USUARIO.md](./03-FLUJOS-USUARIO.md) | Flujos completos por rol con diagramas Mermaid | PROPUESTO |
+| [04-DISENO-UX-UI.md](./04-DISENO-UX-UI.md) | Tokens de diseño, componentes, responsive y accesibilidad | IMPLEMENTADO PARCIAL |
 
 ---
 
@@ -34,8 +36,6 @@ Los siguientes archivos están definidos en el Manual Maestro (sección 12) y de
 | Archivo | Descripción | Fase recomendada |
 |---|---|---|
 | 02-REQUISITOS.md | Requisitos funcionales y no funcionales | Fase 0 |
-| 03-FLUJOS-USUARIO.md | Flujos completos por rol | Fase 2 |
-| 04-DISENO-UX-UI.md | Tokens de diseño, componentes y responsive | Fase 2 |
 | 07-SEGURIDAD-PRIVACIDAD.md | Amenazas, RLS, datos y controles | Fase 3 |
 | 08-API-CONTRATOS.md | Endpoints, servicios y contratos | Fase 3 |
 | 09-PRUEBAS.md | Estrategia, casos y resultados | Fase 3 |

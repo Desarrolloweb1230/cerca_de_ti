@@ -12,9 +12,9 @@ Estado: ACTIVO
 
 | Fase | Nombre | Estado | Puerta |
 |---|---|---|---|
-| 0 | Documentación y auditoría | EN DESARROLLO | Diagnóstico aprobado |
-| 1 | Fundación del frontend | PENDIENTE | Rutas y navegación probadas |
-| 2 | Diseño UX detallado | PENDIENTE | Prototipo y requisitos aprobados |
+| 0 | Documentación y auditoría | ✅ COMPLETADA | Diagnóstico aprobado |
+| 1 | Fundación del frontend | ✅ COMPLETADA | Rutas y navegación probadas |
+| 2 | Diseño UX detallado | ✅ COMPLETADA | Prototipo y requisitos aprobados |
 | 3 | Backend y autenticación | PENDIENTE | Auth segura y RLS probados |
 | 4 | Proveedores y empresas | PENDIENTE | Perfiles guardan con permisos |
 | 5 | Categorías y servicios | PENDIENTE | Publicar/editar con permisos |

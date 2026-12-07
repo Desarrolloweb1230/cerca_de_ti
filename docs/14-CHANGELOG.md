@@ -5,7 +5,32 @@ Categorías: AÑADIDO · CAMBIADO · CORREGIDO · ELIMINADO · SEGURIDAD · PEND
 
 ---
 
-## [0.2.0] 2026-12-06 — Fase 1: Fundación del frontend completada
+## [0.3.0] 2026-12-06 — Fase 2: Diseño UX detallado completado
+
+### AÑADIDO
+- `docs/03-FLUJOS-USUARIO.md`: flujos completos por rol (8 secciones, A–H) con:
+  - 26 decisiones pendientes identificadas para la fundadora.
+  - 7 diagramas Mermaid (registro, login, búsqueda, publicación, estados de solicitud, contacto WhatsApp, reseña).
+  - Flujos para Visitante, Cliente, Profesional, Empresa y Administrador.
+  - Reglas de seguridad y privacidad en cada flujo.
+- `docs/04-DISENO-UX-UI.md`: guía de diseño UX/UI con:
+  - Paleta de colores completa (actual + propuesta para estados).
+  - Escala tipográfica.
+  - Inventario de componentes implementados y pendientes.
+  - 4 estados de pantalla: cargando, vacío, error, éxito.
+  - Principios de accesibilidad (tabla de verificación).
+  - Patrones de formularios y navegación.
+  - Breakpoints responsive documentados.
+  - 5 componentes pendientes especificados (Toast, Modal, Badge, Rating, Skeleton).
+  - 8 decisiones UX pendientes de la fundadora.
+  - 8 riesgos de UX identificados con mitigación.
+
+### CAMBIADO
+- `docs/00-INDICE.md`: añadidos docs 03 y 04 en la tabla de documentos técnicos; eliminados de la tabla de pendientes.
+- `docs/10-PLAN-FASES.md`: Fases 0, 1 y 2 marcadas como COMPLETADAS.
+- `docs/15-ESTADO-ACTUAL.txt`: actualizado con el avance de Fase 2.
+
+
 
 ### AÑADIDO
 - `src/pages/NotFoundPage.jsx`: página 404 con diseño consistente, botones "Volver al inicio" e "Ir al inicio".

@@ -131,7 +131,7 @@ I. ERRORES ENCONTRADOS Y ESTADO
 
 [ERR-005] Git no inicializado
   Impacto: sin control de versiones → riesgo de pérdida de trabajo
-  Estado: BLOQUEADO esperando aprobación de la fundadora para inicializar
+  Estado: ✅ RESUELTO — Git inicializado, commit 353d87a creado el 2026-12-06
 
 ======================================================================
 J. DECISIONES PENDIENTES DE LA FUNDADORA
@@ -203,3 +203,6 @@ N. CÓMO REANUDAR EXACTAMENTE
 HISTORIAL DE ACTUALIZACIONES DE ESTE ARCHIVO
 ======================================================================
 2026-12-06 21:30 — Creación inicial. Auditoría completa. Fase 0 en curso.
+2026-12-06 21:45 — Git inicializado. Commit inicial creado (353d87a).
+                   .gitignore actualizado con protección para .env.
+                   ERR-005 resuelto.

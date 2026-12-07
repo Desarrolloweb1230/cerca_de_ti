@@ -1,108 +1,129 @@
 CERCA DE TI — ESTADO ACTUAL DEL PROYECTO
 =========================================
-Última actualización: 2026-12-06 21:30 (hora Colombia, UTC-5)
+Última actualización: 2026-12-06 22:00 (hora Colombia, UTC-5)
 
 ======================================================================
 A. FECHA Y HORA
 ======================================================================
-2026-12-06  21:30  (Colombia UTC-5)
+2026-12-06  22:00  (Colombia UTC-5)
 
 ======================================================================
 B. FASE ACTUAL
 ======================================================================
-FASE 0 — DOCUMENTACIÓN Y AUDITORÍA
-Estado: EN DESARROLLO / COMPLETÁNDOSE
-Puerta de aprobación: diagnóstico real aprobado por la fundadora.
+FASE 1 — FUNDACIÓN DEL FRONTEND
+Estado: AUDITORÍA VISUAL COMPLETA — esperando aprobación para implementar
+Puerta anterior (Fase 0): CUMPLIDA — diagnóstico entregado y Git configurado.
 
 ======================================================================
 C. ÚLTIMA TAREA COMPLETADA
 ======================================================================
-Lectura completa del Manual Maestro (docs/01-MANUAL-MAESTRO.txt).
-Auditoría completa del código existente y la estructura del proyecto.
-Creación de documentación base:
-  - docs/00-INDICE.md
-  - docs/14-CHANGELOG.md
-  - docs/05-ARQUITECTURA.md
-  - docs/06-MODELO-DATOS.md
-  - docs/10-PLAN-FASES.md
-  - docs/15-ESTADO-ACTUAL.txt (este archivo)
-  - README.md (actualizado con instrucciones reales)
+Auditoría visual completa de Fase 1 con servidor de desarrollo activo.
+Rutas probadas en navegador real: /#/ /#/buscar /#/registro /#/categoria/:slug
+Responsive probado: 390px, 768px, 1280px.
+Consola del navegador: CERO errores y CERO advertencias en todas las rutas.
+7 errores/mejoras identificados y priorizados (ver sección I).
 
 ======================================================================
 D. TAREA EN CURSO
 ======================================================================
-Fase 0 completa — Entregando informe de auditoría a la fundadora.
-Esperando aprobación del diagnóstico antes de hacer cambios funcionales.
+Esperando aprobación de la fundadora para implementar las correcciones
+de Fase 1 en orden de prioridad.
 
 ======================================================================
 E. PRÓXIMA TAREA EXACTA
 ======================================================================
-1. Fundadora revisa y aprueba el diagnóstico de auditoría.
-2. Con aprobación: inicializar repositorio Git para control de versiones.
-   Comando: git init / git add . / git commit -m "feat: inicio del proyecto"
-3. Luego: continuar con FASE 1 — completar la fundación del frontend.
-   Tareas pendientes de Fase 1:
-   a. Crear página 404 (ruta desconocida).
-   b. Conectar búsqueda en /buscar con filtro de resultados.
-   c. Evaluar corrección de name en package.json.
-   d. Verificar navegación completa sin regresiones.
+Con aprobación, implementar en este orden:
+  1. Crear src/pages/NotFoundPage.jsx y conectar en App.jsx (ERR-003)
+  2. Conectar SearchBar en /buscar con filtro de resultados (ERR-002)
+  3. Cambiar <h2> a <h3> en ServiceCard.jsx (ERR-006 accesibilidad)
+  4. Corregir "Ver todas" en móvil — añadir white-space:nowrap (ERR-007)
+  5. Corregir href="/" a href="#/" en Header.jsx (ERR-008)
+  6. Corregir name en package.json (ERR-001)
+  7. Commit en rama samir, luego push
 
 ======================================================================
 F. ARCHIVOS CREADOS/MODIFICADOS Y MOTIVO
 ======================================================================
-CREADOS en esta sesión:
-  - docs/00-INDICE.md        → índice de documentación (requerido por manual)
-  - docs/14-CHANGELOG.md     → historial de cambios (requerido por manual)
-  - docs/05-ARQUITECTURA.md  → arquitectura del frontend (documentar lo real)
-  - docs/06-MODELO-DATOS.md  → modelo de datos propuesto (sin ejecutar)
-  - docs/10-PLAN-FASES.md    → plan de trabajo por fases
-  - docs/15-ESTADO-ACTUAL.txt → este archivo (requerido por manual)
+CREADOS en sesión anterior (Fase 0):
+  - docs/00-INDICE.md, docs/14-CHANGELOG.md, docs/05-ARQUITECTURA.md
+  - docs/06-MODELO-DATOS.md, docs/10-PLAN-FASES.md
+  - docs/15-ESTADO-ACTUAL.txt, README.md
 
 MODIFICADOS en esta sesión:
-  - README.md → reemplazado el contenido genérico de Vite por instrucciones
-                reales del proyecto Cerca de Ti
+  - .gitignore → añadida protección .env / .env.*
+  - docs/15-ESTADO-ACTUAL.txt → actualizado con auditoría visual
 
-NO MODIFICADOS (código intacto, sin cambios funcionales):
-  - src/App.jsx
-  - src/App.css
-  - src/index.css
-  - src/main.jsx
-  - src/components/* (todos)
-  - src/pages/* (todos)
-  - src/data/mockServices.js
-  - index.html
-  - package.json
-  - vite.config.js
-  - .oxlintrc.json
-  - .gitignore
+PENDIENTES DE MODIFICAR (con aprobación):
+  - src/pages/NotFoundPage.jsx   → CREAR (nuevo)
+  - src/App.jsx                  → añadir caso else para 404
+  - src/pages/SearchServicesPage.jsx → conectar onSearch con filtro
+  - src/components/ServiceCard.jsx   → h2 → h3
+  - src/App.css                  → white-space:nowrap en .view-all
+  - src/components/Header.jsx    → href="/" → href="#/"
+  - package.json                 → name: "cerca-de-ti"
 
 ======================================================================
 G. COMANDOS EJECUTADOS
 ======================================================================
-npm run lint        → EJECUTADO — sin errores (exit code 0)
-npm run build       → EJECUTADO — build exitoso (exit code 0)
-npm run dev         → no ejecutado en esta sesión (solo auditoría)
-
-Resultados del build:
-  dist/index.html                 0.61 kB (gzip: 0.36 kB)
-  dist/assets/index-CVeEwgvD.css 12.74 kB (gzip: 3.18 kB)
-  dist/assets/index-XDPZKg3O.js 233.58 kB (gzip: 72.70 kB)
-  28 módulos transformados en ~224ms
+npm run lint        → SIN ERRORES (exit code 0)
+npm run build       → EXITOSO (exit code 0)
+npm run dev         → EJECUTADO — servidor activo para auditoría visual
+git init            → EJECUTADO
+git add . / commit  → EJECUTADO — commit 353d87a (35 archivos)
+git checkout -b develop main → EJECUTADO
+git checkout -b master main → EJECUTADO
+git checkout -b samir develop → EJECUTADO (rama activa)
+git push -u origin {develop,master,samir} → EJECUTADO
 
 ======================================================================
 H. PRUEBAS EJECUTADAS Y RESULTADOS
 ======================================================================
-[COMPLETADO] npm run lint → SIN ERRORES
-[COMPLETADO] npm run build → EXITOSO
+[COMPLETADO] npm run lint     → SIN ERRORES
+[COMPLETADO] npm run build    → EXITOSO (28 módulos, 224ms)
+[COMPLETADO] Auditoría visual con Playwright (navegador real):
 
-Verificación manual del código:
-  - Lectura completa de todos los archivos de código.
-  - Rutas funcionales verificadas: /#/ /#/buscar /#/registro /#/categoria/[slug]
-  - Enrutamiento hash coherente en App.jsx.
-  - mockServices.js tiene datos por categoría correctos.
-  - Tokens de diseño correctos (navy, champagne, etc.).
-  - Responsive implementado en 4 breakpoints.
-  - Accesibilidad básica presente (aria-label, role, sr-only, focus-visible).
+Rutas:
+  ✅ /#/                   → Página inicio renderiza correctamente
+  ✅ /#/buscar             → Página búsqueda con 6 resultados mock
+  ✅ /#/registro           → Formulario de registro funcional
+  ✅ /#/categoria/educacion-y-clases → 1 resultado filtrado correctamente
+  ✅ /#/categoria/belleza-y-cuidado-personal → 1 resultado filtrado
+  ❌ /#/ruta-desconocida   → Muestra página inicio en silencio (sin 404)
+
+Consola del navegador (todas las rutas):
+  ✅ CERO errores
+  ✅ CERO advertencias
+
+Responsive:
+  ✅ Escritorio 1280px → 6 columnas categorías, buscador horizontal, 2 columnas acciones
+  ✅ Tableta 768px     → 3 columnas categorías, botones de sesión visibles
+  ✅ Móvil 390px       → 2 columnas categorías, buscador vertical, menú hamburguesa
+  ⚠️ Móvil 390px       → "Ver todas" se parte en 2 líneas (visual menor)
+
+Accesibilidad:
+  ✅ aria-label, aria-labelledby, role presentes
+  ✅ sr-only en labels del buscador
+  ✅ role="status" en mensaje de éxito del formulario
+  ✅ aria-hidden="true" en todos los SVG
+  ✅ focus-visible configurado con outline claro
+  ✅ lang="es" en index.html
+  ⚠️ ServiceCard usa <h2> para el nombre del proveedor dentro de una sección
+     que ya tiene <h2> como título → jerarquía de headings incorrecta
+
+Funcionalidad de botones y enlaces:
+  ✅ Logo "Cerca de Ti" → va a /
+  ✅ Categorías → navegan a /categoria/:slug correcto
+  ✅ "Buscar profesionales" → va a /buscar
+  ✅ "Publicar un servicio" → va a /registro
+  ✅ "Volver al inicio" (PageHeader) → va a /
+  ✅ Formulario registro → HTML5 validation + estado de éxito
+  ✅ "Editar información" tras registro → resetea formulario
+  ❌ "Iniciar sesión" → sin acción (esperado hasta Fase 3)
+  ❌ "Crear cuenta" → sin acción (esperado hasta Fase 3)
+  ❌ "Ver todas" → sin acción (pendiente Fase 1)
+  ❌ "Ver perfil" (cards) → sin acción (esperado hasta Fase 4)
+  ❌ "Abrir menú" (hamburguesa móvil) → sin acción (pendiente Fase 1)
+  ❌ Buscar en /buscar → no filtra resultados (siempre muestra los 6)
 
 ======================================================================
 I. ERRORES ENCONTRADOS Y ESTADO
@@ -110,99 +131,110 @@ I. ERRORES ENCONTRADOS Y ESTADO
 
 [ERR-001] package.json: name = "proyectos_futuros"
   Impacto: cosmético / identificación del paquete incorrecta
-  Estado: PENDIENTE — corrección propuesta en Fase 1 con aprobación
+  Estado: PENDIENTE — corrección propuesta en Fase 1
 
 [ERR-002] SearchBar en /buscar no conecta con filtro de resultados
   Ubicación: src/pages/SearchServicesPage.jsx
-  Detalle: <SearchBar /> se renderiza sin prop onSearch, por lo que
-           buscar no filtra los resultados mostrados.
-  Impacto: funcionalidad incompleta (no es un error de build)
-  Estado: PENDIENTE — corrección propuesta en Fase 1
+  Detalle: <SearchBar /> se renderiza sin prop onSearch, además la
+           lógica de filtrado nunca se implementó. Buscar no filtra.
+  Prueba: Se escribió "plomería" y se pulsó Enter → 6 resultados (sin filtrar)
+  Impacto: funcionalidad incompleta visible para el usuario
+  Estado: PENDIENTE — corrección aprobada para Fase 1
 
 [ERR-003] No existe página 404 / ruta desconocida
-  Ubicación: src/App.jsx (ningún caso else al final del enrutamiento)
-  Impacto: una ruta desconocida renderiza una pantalla vacía
-  Estado: PENDIENTE — crear componente NotFoundPage en Fase 1
+  Ubicación: src/App.jsx (ningún caso else al final)
+  Prueba: /#/ruta-que-no-existe → muestra página inicio sin mensaje
+  Impacto: confusión de usuario, mala UX, contrario al manual (sección 4.1)
+  Estado: PENDIENTE — crear NotFoundPage en Fase 1
 
-[ERR-004] Botones "Iniciar sesión", "Crear cuenta", "Ver todas", "Ver perfil"
-  sin funcionalidad real
-  Impacto: experiencia incompleta (esperado hasta Fase 3)
-  Estado: PENDIENTE — normal hasta implementar autenticación (Fase 3)
+[ERR-004] Botones sin función: "Iniciar sesión", "Crear cuenta", "Ver perfil"
+  Impacto: experiencia incompleta — NORMAL hasta Fase 3
+  Estado: ACEPTADO HASTA FASE 3
 
 [ERR-005] Git no inicializado
-  Impacto: sin control de versiones → riesgo de pérdida de trabajo
-  Estado: ✅ RESUELTO — Git inicializado, commit 353d87a creado el 2026-12-06
+  Estado: ✅ RESUELTO — Git inicializado, ramas master/develop/samir creadas
+
+[ERR-006] Jerarquía de headings incorrecta en ServiceCard
+  Ubicación: src/components/ServiceCard.jsx línea 7 — <h2>{service.name}</h2>
+  Detalle: las secciones de resultados ya tienen un <h2> como título de
+           sección; los nombres de proveedores dentro de las tarjetas deben
+           ser <h3>, no <h2>. Rompe la jerarquía semántica y de accesibilidad.
+  Impacto: lectores de pantalla anuncian jerarquía incorrecta
+  Estado: PENDIENTE — corrección propuesta en Fase 1
+
+[ERR-007] "Ver todas" se parte en dos líneas en móvil 390px
+  Ubicación: src/App.css — selector .view-all
+  Detalle: el botón no tiene white-space:nowrap; en 390px el texto se
+           parte en "Ver" / "todas"
+  Impacto: visual menor, se ve cortado
+  Estado: PENDIENTE — corrección propuesta en Fase 1
+
+[ERR-008] href="/" en Header debería ser href="#/"
+  Ubicación: src/components/Header.jsx línea 4
+  Detalle: el enlace del logo usa href="/" que fuerza una recarga de página
+           en lugar de navegar por hash como el resto de la app.
+           href="#/" es coherente con el hash routing.
+  Impacto: menor en desarrollo local; puede causar problema en producción
+           si se sirve desde una subcarpeta
+  Estado: PENDIENTE — corrección propuesta en Fase 1
 
 ======================================================================
 J. DECISIONES PENDIENTES DE LA FUNDADORA
 ======================================================================
 
-[DEC-001] ¿Inicializar Git ahora?
-  Recomendado: SÍ — protege el trabajo existente.
-  Acción: git init en la raíz del proyecto.
-
-[DEC-002] ¿Aprobar el diagnóstico de Fase 0 para avanzar a Fase 1?
-  Recomendado: revisar el informe entregado y confirmar.
-
-[DEC-003] ¿Corregir name en package.json de "proyectos_futuros" a "cerca-de-ti"?
-  Recomendado: SÍ — cambio seguro y cosmético.
-
-[DEC-004] ¿Prioridad de tareas en Fase 1?
-  Propuesta: 1) Página 404, 2) Búsqueda funcional, 3) package.json name.
+[DEC-001] ✅ RESUELTA — Git inicializado
+[DEC-002] ✅ RESUELTA — Diagnóstico aprobado (continúa Fase 1)
+[DEC-003] PENDIENTE — ¿Corregir name en package.json? (cosmético)
+[DEC-004] PENDIENTE — ¿Autorizar correcciones de Fase 1 listadas en sección E?
+[DEC-005] PENDIENTE — ¿El menú hamburguesa debe abrirse en Fase 1 o esperar
+           al menú de autenticación de Fase 3?
 
 ======================================================================
 K. DEPENDENCIAS AÑADIDAS/ACTUALIZADAS
 ======================================================================
-Ninguna en esta sesión. Las dependencias actuales son:
+Ninguna nueva. Dependencias actuales:
   Producción: react@^19.3.1, react-dom@^19.3.1
   Desarrollo: @vitejs/plugin-react@^6.3.0, @types/react@^19.3.0,
               @types/react-dom@^19.3.0, oxlint@^1.94.0, vite@^8.4.0
 
-Próximas dependencias previstas (con aprobación):
-  Fase 3: @supabase/supabase-js (autenticación y base de datos)
+Próximas dependencias previstas (Fase 3):
+  @supabase/supabase-js
 
 ======================================================================
 L. MIGRACIONES DE BASE DE DATOS
 ======================================================================
-No aplicables todavía. Supabase no está configurado.
-El modelo de datos está documentado en docs/06-MODELO-DATOS.md como PROPUESTO.
-No ejecutar ninguna migración sin aprobación de la fundadora.
+No aplicables. Supabase no está configurado.
+Modelo propuesto en docs/06-MODELO-DATOS.md.
 
 ======================================================================
 M. RIESGOS Y BLOQUEOS
 ======================================================================
-
-RIESGO ALTO:
-  - Git no inicializado: cualquier error del sistema puede perder el código.
-  - Acción recomendada: inicializar Git de inmediato.
-
+RIESGO ALTO (anterior): Git no inicializado → ✅ RESUELTO
 RIESGO MEDIO:
-  - Sin archivo .env.example: cuando se integre Supabase hay riesgo de
-    exponer claves si no se configura correctamente.
-  - Datos mock visibles como "resultados de ejemplo" — aclarar en interfaz.
-
+  - Sin .env.example: cuando se integre Supabase, riesgo de exponer claves.
+  - Crear .env.example vacío en Fase 3 antes de integrar backend.
 RIESGO BAJO:
-  - name en package.json incorrecto — cosmético, sin impacto funcional.
+  - Datos mock en producción si se hace build sin limpiar mockServices.js.
+  - ERR-002: usuario puede pensar que el buscador está roto.
 
 ======================================================================
 N. CÓMO REANUDAR EXACTAMENTE
 ======================================================================
-
 1. Leer docs/01-MANUAL-MAESTRO.txt (completo).
 2. Leer este archivo (docs/15-ESTADO-ACTUAL.txt).
-3. Leer docs/00-INDICE.md.
-4. Ejecutar: npm run lint  (desde C:\xampp\htdocs\cerca_de_ti)
-5. Ejecutar: npm run build (verificar que compila)
-6. Revisar los errores ERR-001 a ERR-005 listados arriba.
-7. Si la fundadora aprobó el diagnóstico: inicializar Git, luego
-   continuar con Fase 1 (página 404, búsqueda funcional).
-8. Si no hay aprobación: esperar confirmación antes de modificar código.
-9. Actualizar este archivo al finalizar cada tarea.
+3. Verificar: git status (debe estar en rama samir, árbol limpio).
+4. Verificar: npm run lint y npm run build.
+5. Si la fundadora aprobó las correcciones de Fase 1:
+   a. Implementar en orden: ERR-003, ERR-002, ERR-006, ERR-007, ERR-008, ERR-001.
+   b. Probar cada cambio en navegador.
+   c. Ejecutar lint y build.
+   d. Commit en rama samir.
+6. Actualizar este archivo al finalizar.
 
 ======================================================================
 HISTORIAL DE ACTUALIZACIONES DE ESTE ARCHIVO
 ======================================================================
-2026-12-06 21:30 — Creación inicial. Auditoría completa. Fase 0 en curso.
-2026-12-06 21:45 — Git inicializado. Commit inicial creado (353d87a).
-                   .gitignore actualizado con protección para .env.
-                   ERR-005 resuelto.
+2026-12-06 21:30 — Creación inicial. Auditoría completa de código. Fase 0.
+2026-12-06 21:45 — Git inicializado. Commit 353d87a. ERR-005 resuelto.
+2026-12-06 22:00 — Auditoría visual con navegador (Playwright). 8 errores
+                   documentados. Fase 1 lista para implementar con aprobación.

@@ -1,0 +1,205 @@
+CERCA DE TI — ESTADO ACTUAL DEL PROYECTO
+=========================================
+Última actualización: 2026-12-06 21:30 (hora Colombia, UTC-5)
+
+======================================================================
+A. FECHA Y HORA
+======================================================================
+2026-12-06  21:30  (Colombia UTC-5)
+
+======================================================================
+B. FASE ACTUAL
+======================================================================
+FASE 0 — DOCUMENTACIÓN Y AUDITORÍA
+Estado: EN DESARROLLO / COMPLETÁNDOSE
+Puerta de aprobación: diagnóstico real aprobado por la fundadora.
+
+======================================================================
+C. ÚLTIMA TAREA COMPLETADA
+======================================================================
+Lectura completa del Manual Maestro (docs/01-MANUAL-MAESTRO.txt).
+Auditoría completa del código existente y la estructura del proyecto.
+Creación de documentación base:
+  - docs/00-INDICE.md
+  - docs/14-CHANGELOG.md
+  - docs/05-ARQUITECTURA.md
+  - docs/06-MODELO-DATOS.md
+  - docs/10-PLAN-FASES.md
+  - docs/15-ESTADO-ACTUAL.txt (este archivo)
+  - README.md (actualizado con instrucciones reales)
+
+======================================================================
+D. TAREA EN CURSO
+======================================================================
+Fase 0 completa — Entregando informe de auditoría a la fundadora.
+Esperando aprobación del diagnóstico antes de hacer cambios funcionales.
+
+======================================================================
+E. PRÓXIMA TAREA EXACTA
+======================================================================
+1. Fundadora revisa y aprueba el diagnóstico de auditoría.
+2. Con aprobación: inicializar repositorio Git para control de versiones.
+   Comando: git init / git add . / git commit -m "feat: inicio del proyecto"
+3. Luego: continuar con FASE 1 — completar la fundación del frontend.
+   Tareas pendientes de Fase 1:
+   a. Crear página 404 (ruta desconocida).
+   b. Conectar búsqueda en /buscar con filtro de resultados.
+   c. Evaluar corrección de name en package.json.
+   d. Verificar navegación completa sin regresiones.
+
+======================================================================
+F. ARCHIVOS CREADOS/MODIFICADOS Y MOTIVO
+======================================================================
+CREADOS en esta sesión:
+  - docs/00-INDICE.md        → índice de documentación (requerido por manual)
+  - docs/14-CHANGELOG.md     → historial de cambios (requerido por manual)
+  - docs/05-ARQUITECTURA.md  → arquitectura del frontend (documentar lo real)
+  - docs/06-MODELO-DATOS.md  → modelo de datos propuesto (sin ejecutar)
+  - docs/10-PLAN-FASES.md    → plan de trabajo por fases
+  - docs/15-ESTADO-ACTUAL.txt → este archivo (requerido por manual)
+
+MODIFICADOS en esta sesión:
+  - README.md → reemplazado el contenido genérico de Vite por instrucciones
+                reales del proyecto Cerca de Ti
+
+NO MODIFICADOS (código intacto, sin cambios funcionales):
+  - src/App.jsx
+  - src/App.css
+  - src/index.css
+  - src/main.jsx
+  - src/components/* (todos)
+  - src/pages/* (todos)
+  - src/data/mockServices.js
+  - index.html
+  - package.json
+  - vite.config.js
+  - .oxlintrc.json
+  - .gitignore
+
+======================================================================
+G. COMANDOS EJECUTADOS
+======================================================================
+npm run lint        → EJECUTADO — sin errores (exit code 0)
+npm run build       → EJECUTADO — build exitoso (exit code 0)
+npm run dev         → no ejecutado en esta sesión (solo auditoría)
+
+Resultados del build:
+  dist/index.html                 0.61 kB (gzip: 0.36 kB)
+  dist/assets/index-CVeEwgvD.css 12.74 kB (gzip: 3.18 kB)
+  dist/assets/index-XDPZKg3O.js 233.58 kB (gzip: 72.70 kB)
+  28 módulos transformados en ~224ms
+
+======================================================================
+H. PRUEBAS EJECUTADAS Y RESULTADOS
+======================================================================
+[COMPLETADO] npm run lint → SIN ERRORES
+[COMPLETADO] npm run build → EXITOSO
+
+Verificación manual del código:
+  - Lectura completa de todos los archivos de código.
+  - Rutas funcionales verificadas: /#/ /#/buscar /#/registro /#/categoria/[slug]
+  - Enrutamiento hash coherente en App.jsx.
+  - mockServices.js tiene datos por categoría correctos.
+  - Tokens de diseño correctos (navy, champagne, etc.).
+  - Responsive implementado en 4 breakpoints.
+  - Accesibilidad básica presente (aria-label, role, sr-only, focus-visible).
+
+======================================================================
+I. ERRORES ENCONTRADOS Y ESTADO
+======================================================================
+
+[ERR-001] package.json: name = "proyectos_futuros"
+  Impacto: cosmético / identificación del paquete incorrecta
+  Estado: PENDIENTE — corrección propuesta en Fase 1 con aprobación
+
+[ERR-002] SearchBar en /buscar no conecta con filtro de resultados
+  Ubicación: src/pages/SearchServicesPage.jsx
+  Detalle: <SearchBar /> se renderiza sin prop onSearch, por lo que
+           buscar no filtra los resultados mostrados.
+  Impacto: funcionalidad incompleta (no es un error de build)
+  Estado: PENDIENTE — corrección propuesta en Fase 1
+
+[ERR-003] No existe página 404 / ruta desconocida
+  Ubicación: src/App.jsx (ningún caso else al final del enrutamiento)
+  Impacto: una ruta desconocida renderiza una pantalla vacía
+  Estado: PENDIENTE — crear componente NotFoundPage en Fase 1
+
+[ERR-004] Botones "Iniciar sesión", "Crear cuenta", "Ver todas", "Ver perfil"
+  sin funcionalidad real
+  Impacto: experiencia incompleta (esperado hasta Fase 3)
+  Estado: PENDIENTE — normal hasta implementar autenticación (Fase 3)
+
+[ERR-005] Git no inicializado
+  Impacto: sin control de versiones → riesgo de pérdida de trabajo
+  Estado: BLOQUEADO esperando aprobación de la fundadora para inicializar
+
+======================================================================
+J. DECISIONES PENDIENTES DE LA FUNDADORA
+======================================================================
+
+[DEC-001] ¿Inicializar Git ahora?
+  Recomendado: SÍ — protege el trabajo existente.
+  Acción: git init en la raíz del proyecto.
+
+[DEC-002] ¿Aprobar el diagnóstico de Fase 0 para avanzar a Fase 1?
+  Recomendado: revisar el informe entregado y confirmar.
+
+[DEC-003] ¿Corregir name en package.json de "proyectos_futuros" a "cerca-de-ti"?
+  Recomendado: SÍ — cambio seguro y cosmético.
+
+[DEC-004] ¿Prioridad de tareas en Fase 1?
+  Propuesta: 1) Página 404, 2) Búsqueda funcional, 3) package.json name.
+
+======================================================================
+K. DEPENDENCIAS AÑADIDAS/ACTUALIZADAS
+======================================================================
+Ninguna en esta sesión. Las dependencias actuales son:
+  Producción: react@^19.3.1, react-dom@^19.3.1
+  Desarrollo: @vitejs/plugin-react@^6.3.0, @types/react@^19.3.0,
+              @types/react-dom@^19.3.0, oxlint@^1.94.0, vite@^8.4.0
+
+Próximas dependencias previstas (con aprobación):
+  Fase 3: @supabase/supabase-js (autenticación y base de datos)
+
+======================================================================
+L. MIGRACIONES DE BASE DE DATOS
+======================================================================
+No aplicables todavía. Supabase no está configurado.
+El modelo de datos está documentado en docs/06-MODELO-DATOS.md como PROPUESTO.
+No ejecutar ninguna migración sin aprobación de la fundadora.
+
+======================================================================
+M. RIESGOS Y BLOQUEOS
+======================================================================
+
+RIESGO ALTO:
+  - Git no inicializado: cualquier error del sistema puede perder el código.
+  - Acción recomendada: inicializar Git de inmediato.
+
+RIESGO MEDIO:
+  - Sin archivo .env.example: cuando se integre Supabase hay riesgo de
+    exponer claves si no se configura correctamente.
+  - Datos mock visibles como "resultados de ejemplo" — aclarar en interfaz.
+
+RIESGO BAJO:
+  - name en package.json incorrecto — cosmético, sin impacto funcional.
+
+======================================================================
+N. CÓMO REANUDAR EXACTAMENTE
+======================================================================
+
+1. Leer docs/01-MANUAL-MAESTRO.txt (completo).
+2. Leer este archivo (docs/15-ESTADO-ACTUAL.txt).
+3. Leer docs/00-INDICE.md.
+4. Ejecutar: npm run lint  (desde C:\xampp\htdocs\cerca_de_ti)
+5. Ejecutar: npm run build (verificar que compila)
+6. Revisar los errores ERR-001 a ERR-005 listados arriba.
+7. Si la fundadora aprobó el diagnóstico: inicializar Git, luego
+   continuar con Fase 1 (página 404, búsqueda funcional).
+8. Si no hay aprobación: esperar confirmación antes de modificar código.
+9. Actualizar este archivo al finalizar cada tarea.
+
+======================================================================
+HISTORIAL DE ACTUALIZACIONES DE ESTE ARCHIVO
+======================================================================
+2026-12-06 21:30 — Creación inicial. Auditoría completa. Fase 0 en curso.

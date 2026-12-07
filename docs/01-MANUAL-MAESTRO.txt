@@ -1,0 +1,1168 @@
+CERCA DE TI
+MANUAL MAESTRO DE PRODUCTO, ARQUITECTURA Y DESARROLLO
+Versión 1.0 | Fecha: 6 de diciembre de 2026
+Documento rector obligatorio del proyecto
+
+======================================================================
+0. INSTRUCCIÓN DE AUTORIDAD Y USO
+======================================================================
+
+Este documento es la fuente principal de verdad del proyecto Cerca de Ti.
+Antes de analizar, planificar, crear, editar, borrar, instalar, migrar,
+refactorizar o ejecutar cambios en el proyecto, el asistente de
+programación debe leer este archivo completo y consultar el estado de
+avance y la documentación técnica vigente.
+
+No debe asumir que recuerda conversaciones anteriores. El código actual,
+este manual, el registro de avance y las decisiones aprobadas son la
+fuente de verdad.
+
+Si existe contradicción:
+1. No sobrescribir ni borrar trabajo existente.
+2. Identificar la contradicción.
+3. Explicar el impacto.
+4. Proponer una solución.
+5. Esperar autorización de la fundadora cuando afecte producto,
+   arquitectura, datos, seguridad, costos o funcionalidades aprobadas.
+
+Este manual define el objetivo y los requisitos. No autoriza a implementar
+todas las fases de una vez. Se trabaja por tareas pequeñas, verificables
+y aprobadas.
+
+La fundadora no tiene experiencia previa en programación. Explicar con
+lenguaje claro, instrucciones paso a paso y comandos exactos para Windows
+11 y Visual Studio Code. No ocultar errores ni afirmar que algo funciona
+si no se ha probado.
+
+======================================================================
+1. VISIÓN, OBJETIVO Y ALCANCE
+======================================================================
+
+Nombre: Cerca de Ti.
+Tipo: plataforma digital / marketplace de servicios locales.
+País inicial: Colombia.
+Mercado piloto: Jamundí y Cali, Valle del Cauca.
+Público: personas de todas las edades, profesionales independientes,
+trabajadores y empresas.
+Plataformas: web adaptable a computador, tableta y celular; arquitectura
+preparada para futura aplicación Android/iOS.
+Fundadora: propietaria del producto y quien aprueba decisiones.
+Presupuesto inicial máximo declarado: COP $500.000. Priorizar herramientas
+gratuitas o planes gratuitos; informar costos antes de comprometer gastos.
+
+PROPÓSITO
+Conectar personas que necesitan un servicio con profesionales y empresas
+que lo ofrecen, facilitando descubrir, comparar, contactar, solicitar
+cotizaciones, contratar y evaluar servicios de forma sencilla y segura.
+
+PROPUESTA DE VALOR
+- Fácil de usar para personas con poca experiencia tecnológica.
+- Búsqueda por servicio, categoría y zona.
+- Perfiles claros con información útil y fotografías.
+- Solicitudes y comunicación ordenadas.
+- Herramientas para que profesionales y empresas consigan clientes.
+- Confianza mediante moderación, reportes, reseñas y verificaciones reales.
+
+PRINCIPIO COMERCIAL
+Primero crear y validar un producto útil en Jamundí y Cali. Medir uso real,
+oferta disponible, solicitudes y satisfacción. Expandir a otras ciudades
+solo cuando la operación piloto sea estable.
+
+NO PROMETER
+No afirmar que un proveedor está verificado, disponible, certificado,
+asegurado o recomendado si no existe evidencia y proceso real. No inventar
+profesionales, reseñas, precios, ubicaciones ni resultados.
+
+======================================================================
+2. ROLES Y TIPOS DE CUENTA
+======================================================================
+
+2.1 Visitante
+Puede explorar categorías, buscar servicios y consultar perfiles públicos
+según las reglas de privacidad. Para acciones que requieren identidad
+(p. ej. enviar solicitud, guardar favorito o reseñar), debe registrarse.
+
+2.2 Cliente
+Puede gestionar perfil, buscar, filtrar, guardar favoritos, solicitar
+cotizaciones, conversar cuando el chat esté implementado, revisar estados,
+cancelar según reglas, calificar experiencias reales y reportar contenido.
+
+2.3 Profesional independiente
+Puede crear perfil profesional, seleccionar categorías, publicar servicios,
+indicar precios o rangos, subir imágenes, definir modalidades y zonas de
+atención, recibir y responder solicitudes, actualizar disponibilidad y
+gestionar su cuenta.
+
+2.4 Empresa
+Puede crear perfil comercial, gestionar uno o más servicios y, en una fase
+posterior, administrar miembros autorizados de su equipo. No asumir que
+cada empresa necesita múltiples usuarios en la primera versión.
+
+2.5 Administrador / moderador
+Gestiona usuarios, categorías, publicaciones, reportes, reseñas, contenido
+y configuración operativa. Los permisos administrativos nunca se asignan
+desde el navegador ni por autodeclaración del usuario.
+
+Una cuenta puede tener capacidades de cliente y proveedor. Diseñar roles
+y perfiles sin obligar a crear dos cuentas diferentes.
+
+======================================================================
+3. EXPERIENCIA, DISEÑO Y ACCESIBILIDAD
+======================================================================
+
+IDENTIDAD VISUAL APROBADA
+- Azul oscuro como color principal.
+- Champaña como acento.
+- Blanco y tonos neutros para fondos.
+- Estilo elegante, moderno, limpio y confiable.
+- Conservar la identidad y el diseño actual de la página de inicio salvo
+  autorización expresa.
+
+PÁGINA DE INICIO ACTUAL
+Ya existe una primera versión en React/Vite y funciona localmente.
+Incluye marca Cerca de Ti, buscador, ubicación inicial Jamundí, categorías
+y accesos para contratar y ofrecer servicios.
+Rutas que ya fueron reportadas como funcionales:
+- /#/buscar
+- /#/registro
+- /#/categoria/educacion-y-clases
+La navegación actual usa rutas hash. No cambiarla sin analizar impacto y
+obtener aprobación.
+
+REQUISITOS UX
+- Diseño responsive mobile-first.
+- Navegación clara y consistente.
+- Botones suficientemente grandes, textos legibles y contraste adecuado.
+- Formularios breves, con etiquetas visibles, ayuda y errores comprensibles.
+- Estados de carga, vacío, éxito y error.
+- Confirmación antes de acciones destructivas.
+- No depender solo del color para comunicar estados.
+- Accesibilidad por teclado y etiquetas semánticas.
+- Evitar ventanas emergentes innecesarias.
+- No mostrar datos privados en perfiles públicos.
+
+CATEGORÍAS INICIALES
+1. Belleza y cuidado personal.
+2. Hogar y limpieza.
+3. Reparaciones y mantenimiento.
+4. Educación y clases.
+5. Eventos y celebraciones.
+6. Servicios especiales.
+
+Las categorías deben administrarse desde datos/configuración, no quedar
+duplicadas y dispersas en múltiples componentes. Debe ser posible agregar,
+editar, ordenar, activar o desactivar categorías desde administración.
+
+UBICACIÓN
+- Ciudad inicial: Jamundí, Valle del Cauca.
+- Ciudad adicional inicial: Cali, Valle del Cauca.
+- Permitir seleccionar ciudad manualmente.
+- La geolocalización del navegador es opcional y requiere consentimiento.
+- Si se deniega, la aplicación debe seguir funcionando mediante selección
+  manual.
+- No publicar dirección residencial exacta de clientes o profesionales.
+- Para proveedores, mostrar zona o barrio aproximado según consentimiento.
+- No solicitar ubicación en segundo plano en la primera versión.
+
+MODALIDADES DE SERVICIO
+- A domicilio.
+- En establecimiento/local.
+- Virtual/remoto.
+- Por definir según categoría, sin inventar opciones que no aplican.
+
+======================================================================
+4. FUNCIONALIDADES COMPLETAS DEL PRODUCTO
+======================================================================
+
+4.1 Inicio y navegación
+- Inicio público.
+- Buscador visible.
+- Selector de ubicación.
+- Acceso a categorías.
+- Acceso "Necesito contratar un servicio".
+- Acceso "Quiero ofrecer mis servicios".
+- Inicio de sesión y creación de cuenta.
+- Menús adaptables a móvil.
+- Rutas protegidas cuando corresponda.
+- Página 404 y manejo de rutas desconocidas.
+
+4.2 Búsqueda y descubrimiento
+- Buscar por palabras clave.
+- Buscar por categoría y subcategoría.
+- Filtrar por ciudad/zona, modalidad, rango de precio y calificación
+  cuando exista información suficiente.
+- Ordenar por relevancia, recientes y calificación; no presentar
+  "mejores" si no hay datos fiables.
+- Paginación o carga progresiva.
+- Estado sin resultados con sugerencias.
+- No revelar ubicación exacta.
+- Evitar filtros que aparenten funcionar si no están conectados.
+
+4.3 Perfil público del proveedor
+- Nombre comercial o nombre visible.
+- Foto de perfil o logo opcional.
+- Descripción y experiencia declarada.
+- Categorías.
+- Zona de atención aproximada.
+- Modalidades.
+- Servicios activos.
+- Galería de trabajos, con consentimiento y derechos de uso.
+- Precio fijo, "desde", rango o "cotizar", claramente etiquetado.
+- Horarios/disponibilidad si se implementa.
+- Calificaciones verificadas como experiencia de la plataforma.
+- Botón para solicitar servicio/contactar.
+- Botón para reportar.
+- Insignias de verificación solo después de un proceso real.
+
+4.4 Registro y autenticación
+- Registro con correo y contraseña; evaluar teléfono/OTP en fase posterior.
+- Confirmación de correo cuando el proveedor de autenticación lo soporte.
+- Inicio/cierre de sesión.
+- Recuperación de contraseña.
+- Manejo de sesión y rutas protegidas.
+- Aceptación registrada de términos y política de privacidad con versión.
+- No almacenar contraseñas propias; usar Supabase Auth.
+- Evitar revelar si un correo está registrado mediante mensajes inseguros.
+- No permitir que usuarios se asignen rol de administrador.
+
+4.5 Perfil de cliente
+- Nombre visible.
+- Correo gestionado por Auth.
+- Teléfono opcional y privado.
+- Ciudad y zona aproximada.
+- Preferencias y favoritos.
+- Historial de solicitudes.
+- Configuración de privacidad.
+- Solicitud de eliminación/cierre de cuenta conforme a política legal.
+
+4.6 Perfil profesional
+- Tipo: independiente o empresa.
+- Nombre visible/comercial.
+- Descripción.
+- Categorías.
+- Zona de atención.
+- Modalidad.
+- Datos de contacto con control de visibilidad.
+- Servicios publicados.
+- Galería.
+- Estado: borrador, pendiente de revisión, activo, pausado o suspendido.
+- Panel para gestionar solicitudes.
+- No mostrar información de identidad o documentos sensibles públicamente.
+
+4.7 Publicación de servicios
+Cada servicio debe tener:
+- Título.
+- Descripción.
+- Categoría.
+- Precio opcional y tipo de precio.
+- Modalidad.
+- Zona de atención.
+- Imágenes.
+- Estado de publicación.
+- Fecha de creación/actualización.
+- Propietario.
+- Posibilidad de editar, pausar y retirar.
+- Revisión/moderación cuando corresponda.
+- Validación de campos y límites de tamaño/tipo de imagen.
+
+4.8 Solicitudes y cotizaciones
+- Cliente elige servicio/proveedor y describe necesidad.
+- Puede incluir zona aproximada, modalidad, fecha preferida y presupuesto
+  opcional.
+- El proveedor acepta, rechaza o envía cotización.
+- Estados definidos y trazables.
+- Cliente puede cancelar con reglas claras.
+- Evitar crear solicitudes duplicadas por doble clic.
+- No afirmar que la contratación o el pago se completaron si no ocurrió.
+
+Estados sugeridos:
+draft, submitted, viewed, quoted, accepted, declined, cancelled,
+completed, disputed.
+Traducirlos en la interfaz a español claro.
+
+4.9 Comunicación
+Primera versión: contacto por WhatsApp mediante enlace seguro y explícito,
+solo cuando el proveedor haya autorizado mostrar su contacto. No publicar
+números privados por defecto.
+Fase posterior: chat interno con control de acceso, moderación/reportes,
+retención y política de privacidad. No construir chat improvisado.
+
+4.10 Favoritos
+- Agregar/quitar proveedor o servicio.
+- Solo el usuario dueño puede ver/modificar sus favoritos.
+- Manejar duplicados.
+
+4.11 Reseñas y reputación
+- Solo permitir reseña asociada a solicitud completada o mecanismo
+  verificable aprobado.
+- Una reseña por solicitud/usuario según reglas.
+- Calificación y comentario moderado.
+- Reportar reseña.
+- No fabricar reseñas ni calificaciones.
+- Definir proceso de respuesta y moderación.
+
+4.12 Notificaciones
+Fase inicial: notificaciones dentro de la aplicación o correo según
+capacidad y costos.
+Fase posterior: push móvil.
+Respetar preferencias y no enviar mensajes abusivos.
+
+4.13 Reportes y moderación
+- Reportar perfil, servicio, imagen o reseña.
+- Motivo y descripción opcional.
+- Estados: nuevo, en revisión, resuelto, descartado.
+- Registro de acciones administrativas.
+- Canal de soporte y reglas de contenido.
+- Proceso de apelación cuando proceda.
+
+4.14 Panel administrativo
+- Acceso exclusivo por permisos validados en backend.
+- Gestión de categorías.
+- Revisión de perfiles y servicios.
+- Gestión de reportes y reseñas.
+- Suspender/reactivar contenido o cuentas con motivo.
+- Métricas agregadas.
+- Registro de auditoría.
+- Nunca confiar en ocultar botones como mecanismo de seguridad.
+
+4.15 Monetización futura
+- Plan gratuito de entrada.
+- Suscripción profesional.
+- Plan empresarial.
+- Publicaciones destacadas claramente identificadas como pagadas.
+- Comisión solo si la plataforma facilita y registra la transacción.
+- Publicidad limitada y no engañosa.
+- Funciones premium.
+Antes de cobrar: definir precios, impuestos, facturación, reembolsos,
+cancelaciones, términos y proveedor de pagos. No almacenar datos de tarjetas.
+No incluir cobros en el MVP sin aprobación.
+
+======================================================================
+5. MODELO DE NEGOCIO Y VALIDACIÓN
+======================================================================
+
+MVP PILOTO
+Lanzar primero en Jamundí y Cali con categorías prioritarias y oferta
+suficiente para que el buscador tenga utilidad.
+
+Validar antes de escalar:
+- Entrevistas con clientes potenciales.
+- Entrevistas con profesionales.
+- Número de proveedores activos por categoría y zona.
+- Búsquedas que generan contacto/solicitud.
+- Porcentaje de solicitudes respondidas.
+- Tiempo de respuesta.
+- Repetición de uso.
+- Satisfacción y problemas reportados.
+
+No asumir que descargas equivalen a negocio. Medir solicitudes útiles,
+contactos, proveedores activos y satisfacción.
+
+Ingresos posibles:
+1. Suscripciones profesionales con beneficios reales.
+2. Planes empresariales.
+3. Promoción destacada etiquetada.
+4. Comisión de transacciones gestionadas por plataforma.
+5. Publicidad local claramente identificada.
+6. Servicios adicionales para proveedores.
+
+No implementar un modelo de cobro hasta probar disposición a pagar y
+calcular costos operativos.
+
+======================================================================
+6. ARQUITECTURA TÉCNICA
+======================================================================
+
+BASE ACTUAL
+- Windows 11.
+- Visual Studio Code.
+- GitHub Copilot.
+- React + Vite + JavaScript.
+- Git.
+- Aplicación local ya ejecutada en navegador.
+- Navegación hash existente.
+
+ARQUITECTURA PROPUESTA
+Frontend:
+- React.
+- Vite.
+- JavaScript moderno.
+- CSS organizado con variables de diseño y componentes.
+- React Router solo si se aprueba migración; conservar hash routing actual
+  mientras sea suficiente y estable.
+
+Backend:
+- Supabase Auth.
+- PostgreSQL de Supabase.
+- Supabase Storage para imágenes.
+- Supabase Edge Functions o backend seguro para operaciones privilegiadas
+  cuando sean necesarias.
+- Row Level Security (RLS) en todas las tablas expuestas al cliente.
+
+Móvil:
+- Evaluar Capacitor después de validar la aplicación web.
+- No mantener dos aplicaciones separadas si se puede compartir código.
+
+Despliegue:
+- Elegir hosting después de comparar costo, dominio, límites y facilidad.
+- Separar desarrollo, pruebas y producción.
+- No publicar secretos ni archivos .env.
+- Configurar dominio y HTTPS antes del lanzamiento público.
+
+REGLAS DE ARQUITECTURA
+- Separar presentación, lógica de negocio y acceso a datos.
+- Componentes pequeños con una responsabilidad clara.
+- Reutilizar componentes sin crear abstracciones innecesarias.
+- Mantener servicios/repositorios para llamadas a backend.
+- Centralizar validaciones y constantes.
+- Manejar errores de forma consistente.
+- Evitar lógica de negocio dentro de componentes visuales extensos.
+- Evitar consultas directas repetidas y duplicadas.
+- Evitar archivos gigantes.
+- No añadir librerías sin justificar necesidad, mantenimiento, licencia
+  y costo.
+- Mantener dependencias actualizadas de forma controlada.
+- Usar nombres descriptivos y consistentes.
+- No dejar console.log, código muerto, TODOs sin registrar ni datos falsos
+  en producción.
+
+======================================================================
+7. BASE DE DATOS: DISEÑO INICIAL COMPLETO
+======================================================================
+
+IMPORTANTE
+Este es el modelo lógico inicial. Antes de ejecutar migraciones, revisar
+relaciones, tipos, índices, políticas RLS, reglas de borrado y necesidades
+reales del MVP. No crear todas las tablas de golpe. Versionar cada cambio
+con migraciones SQL. Usar UUID, timestamps y restricciones apropiadas.
+Los nombres de tablas y columnas pueden mantenerse en inglés para
+consistencia técnica; la interfaz será en español.
+
+7.1 auth.users (Supabase Auth)
+Gestionada por Supabase. No duplicar contraseñas ni modificar directamente
+su esquema interno.
+
+7.2 profiles
+- id UUID PK, referencia a auth.users(id), ON DELETE CASCADE.
+- display_name TEXT NOT NULL.
+- email_contact TEXT opcional si se requiere y con protección.
+- phone TEXT opcional, privado.
+- avatar_path TEXT opcional.
+- city_id UUID FK cities.
+- neighborhood TEXT opcional, aproximado.
+- account_status TEXT: active, suspended, deleted_pending.
+- preferred_language TEXT DEFAULT 'es'.
+- terms_version TEXT.
+- privacy_version TEXT.
+- accepted_terms_at TIMESTAMPTZ.
+- created_at, updated_at TIMESTAMPTZ.
+No almacenar documentos de identidad en esta tabla.
+
+7.3 user_roles
+- id UUID PK.
+- user_id UUID FK profiles/auth.users.
+- role TEXT: customer, provider, business, moderator, admin.
+- assigned_by UUID opcional.
+- created_at TIMESTAMPTZ.
+Restricción única (user_id, role). Asignación de admin/moderator solo
+desde proceso seguro del servidor.
+
+7.4 cities
+- id UUID PK.
+- name TEXT.
+- department TEXT.
+- country_code CHAR(2) DEFAULT 'CO'.
+- slug TEXT UNIQUE.
+- is_active BOOLEAN.
+Datos iniciales: Jamundí / Valle del Cauca / CO; Cali / Valle del Cauca / CO.
+
+7.5 neighborhoods (opcional para MVP)
+- id UUID PK.
+- city_id UUID FK cities.
+- name TEXT.
+- is_active BOOLEAN.
+No exigir barrio si no es necesario.
+
+7.6 categories
+- id UUID PK.
+- parent_id UUID FK categories nullable.
+- name TEXT.
+- slug TEXT UNIQUE.
+- description TEXT nullable.
+- icon_key TEXT nullable.
+- sort_order INTEGER.
+- is_active BOOLEAN.
+- created_at, updated_at.
+Permite jerarquía de categorías/subcategorías.
+
+7.7 provider_profiles
+- id UUID PK.
+- user_id UUID FK profiles, UNIQUE.
+- provider_type TEXT: individual, business.
+- public_name TEXT NOT NULL.
+- description TEXT.
+- avatar_path TEXT nullable.
+- city_id UUID FK cities.
+- service_area_description TEXT nullable.
+- service_modes TEXT[] o tabla normalizada provider_service_modes.
+- contact_whatsapp TEXT nullable, privado por defecto.
+- contact_visibility TEXT: hidden, after_request, public.
+- verification_status TEXT: unverified, pending, verified, rejected.
+- profile_status TEXT: draft, pending_review, active, paused, suspended.
+- years_experience INTEGER nullable.
+- created_at, updated_at.
+No exponer documentos privados ni ubicación residencial exacta.
+
+7.8 businesses (si el modelo requiere entidad comercial separada)
+- id UUID PK.
+- owner_user_id UUID FK profiles.
+- legal_name TEXT nullable.
+- public_name TEXT NOT NULL.
+- tax_id TEXT nullable y privado.
+- description TEXT.
+- logo_path TEXT nullable.
+- city_id UUID FK cities.
+- business_status TEXT.
+- created_at, updated_at.
+Si se crea esta tabla, definir relación explícita con provider_profiles y
+servicios. No duplicar información sin necesidad.
+
+7.9 business_members (fase posterior)
+- id UUID PK.
+- business_id UUID FK businesses.
+- user_id UUID FK profiles.
+- member_role TEXT.
+- created_at.
+UNIQUE (business_id, user_id).
+
+7.10 services
+- id UUID PK.
+- provider_id UUID FK provider_profiles.
+- category_id UUID FK categories.
+- title TEXT NOT NULL.
+- slug TEXT nullable.
+- description TEXT NOT NULL.
+- price_type TEXT: fixed, starting_at, range, quote.
+- price_min NUMERIC(12,2) nullable.
+- price_max NUMERIC(12,2) nullable.
+- currency CHAR(3) DEFAULT 'COP'.
+- service_mode TEXT: at_home, at_business, online.
+- city_id UUID FK cities.
+- service_area TEXT nullable.
+- status TEXT: draft, pending_review, published, paused, rejected, archived.
+- moderation_note TEXT nullable, visible solo a roles autorizados.
+- published_at TIMESTAMPTZ nullable.
+- created_at, updated_at.
+Validar que precios sean no negativos y que price_max >= price_min.
+
+7.11 service_images
+- id UUID PK.
+- service_id UUID FK services.
+- storage_path TEXT.
+- alt_text TEXT nullable.
+- sort_order INTEGER.
+- created_at.
+Guardar archivos en Storage; base de datos solo guarda ruta/metadatos.
+Validar MIME real, tamaño y permisos.
+
+7.12 provider_gallery
+- id UUID PK.
+- provider_id UUID FK provider_profiles.
+- storage_path TEXT.
+- caption TEXT nullable.
+- sort_order INTEGER.
+- created_at.
+Obtener consentimiento y derechos de uso de imágenes.
+
+7.13 service_requests
+- id UUID PK.
+- customer_id UUID FK profiles.
+- provider_id UUID FK provider_profiles.
+- service_id UUID FK services nullable.
+- category_id UUID FK categories.
+- city_id UUID FK cities.
+- description TEXT NOT NULL.
+- preferred_mode TEXT nullable.
+- preferred_date TIMESTAMPTZ nullable.
+- budget_min NUMERIC(12,2) nullable.
+- budget_max NUMERIC(12,2) nullable.
+- status TEXT.
+- created_at, updated_at.
+- completed_at TIMESTAMPTZ nullable.
+Cliente y proveedor solo acceden a solicitudes propias; administración
+según permisos. Validar transiciones de estado en backend.
+
+7.14 quotes
+- id UUID PK.
+- request_id UUID FK service_requests.
+- provider_id UUID FK provider_profiles.
+- amount NUMERIC(12,2) nullable.
+- currency CHAR(3) DEFAULT 'COP'.
+- description TEXT.
+- valid_until TIMESTAMPTZ nullable.
+- status TEXT: pending, accepted, rejected, expired, withdrawn.
+- created_at, updated_at.
+No asumir que una cotización aceptada equivale a pago.
+
+7.15 favorites
+- id UUID PK.
+- user_id UUID FK profiles.
+- provider_id UUID FK provider_profiles nullable.
+- service_id UUID FK services nullable.
+- created_at TIMESTAMPTZ.
+Cada favorito debe apuntar a proveedor o servicio, no a ambos si se decide
+esa regla; crear CHECK y restricciones únicas adecuadas.
+
+7.16 reviews
+- id UUID PK.
+- request_id UUID FK service_requests UNIQUE cuando aplique.
+- customer_id UUID FK profiles.
+- provider_id UUID FK provider_profiles.
+- rating SMALLINT CHECK 1..5.
+- comment TEXT nullable.
+- status TEXT: pending, published, hidden, rejected.
+- provider_response TEXT nullable.
+- created_at, updated_at.
+Solo permitir reseñas válidas vinculadas a una experiencia real y reglas
+de autorización en backend.
+
+7.17 reports
+- id UUID PK.
+- reporter_id UUID FK profiles.
+- target_type TEXT: profile, service, review, message.
+- target_id UUID.
+- reason TEXT.
+- description TEXT nullable.
+- status TEXT: new, reviewing, resolved, dismissed.
+- assigned_to UUID nullable.
+- resolution_note TEXT nullable.
+- created_at, updated_at.
+Validar permisos y limitar abuso.
+
+7.18 notifications
+- id UUID PK.
+- user_id UUID FK profiles.
+- type TEXT.
+- title TEXT.
+- body TEXT.
+- data JSONB nullable.
+- read_at TIMESTAMPTZ nullable.
+- created_at TIMESTAMPTZ.
+No incluir información sensible en notificaciones visibles.
+
+7.19 conversations (fase de chat)
+- id UUID PK.
+- request_id UUID FK service_requests nullable.
+- created_at, updated_at.
+No crear conversación sin participantes autorizados.
+
+7.20 conversation_participants (fase de chat)
+- id UUID PK.
+- conversation_id UUID FK conversations.
+- user_id UUID FK profiles.
+- joined_at TIMESTAMPTZ.
+UNIQUE (conversation_id, user_id).
+
+7.21 messages (fase de chat)
+- id UUID PK.
+- conversation_id UUID FK conversations.
+- sender_id UUID FK profiles.
+- body TEXT nullable.
+- attachment_path TEXT nullable.
+- message_type TEXT.
+- created_at TIMESTAMPTZ.
+- deleted_at TIMESTAMPTZ nullable.
+Solo participantes pueden leer/escribir según reglas. Definir límites,
+moderación, reporte y retención antes de lanzar.
+
+7.22 subscriptions (monetización futura)
+- id UUID PK.
+- user_id UUID FK profiles nullable.
+- business_id UUID FK businesses nullable.
+- plan_id UUID FK plans.
+- provider_reference TEXT nullable.
+- status TEXT.
+- started_at, ends_at TIMESTAMPTZ.
+- created_at, updated_at.
+Estado confirmado por webhook de proveedor de pagos, nunca por el cliente.
+
+7.23 plans (monetización futura)
+- id UUID PK.
+- name TEXT.
+- description TEXT.
+- price NUMERIC(12,2).
+- currency CHAR(3) DEFAULT 'COP'.
+- billing_period TEXT.
+- features JSONB.
+- is_active BOOLEAN.
+No inventar precios hasta validación comercial.
+
+7.24 payments (fase futura)
+- id UUID PK.
+- user_id UUID FK profiles.
+- request_id UUID FK service_requests nullable.
+- subscription_id UUID FK subscriptions nullable.
+- provider TEXT.
+- provider_payment_id TEXT.
+- amount NUMERIC(12,2).
+- currency CHAR(3).
+- status TEXT.
+- paid_at TIMESTAMPTZ nullable.
+- created_at, updated_at.
+No almacenar números de tarjeta, CVV ni datos sensibles de pago.
+Verificar webhooks y evitar procesar eventos duplicados.
+
+7.25 audit_logs
+- id UUID PK.
+- actor_user_id UUID nullable.
+- action TEXT.
+- entity_type TEXT.
+- entity_id UUID nullable.
+- metadata JSONB limitada y sin secretos.
+- created_at TIMESTAMPTZ.
+Solo escritura desde procesos autorizados; lectura administrativa.
+
+7.26 app_settings
+- key TEXT PK.
+- value JSONB.
+- updated_at TIMESTAMPTZ.
+Acceso exclusivo de backend/administración.
+
+ÍNDICES RECOMENDADOS
+Crear índices según consultas reales:
+- profiles(city_id), provider_profiles(city_id, profile_status).
+- services(category_id, city_id, status).
+- services(provider_id, status).
+- service_requests(customer_id, created_at DESC).
+- service_requests(provider_id, status, created_at DESC).
+- favorites(user_id).
+- reviews(provider_id, status).
+- notifications(user_id, read_at, created_at DESC).
+- mensajes por conversation_id y created_at.
+- índices para búsquedas de texto cuando se implemente búsqueda full-text.
+No crear índices indiscriminadamente; medir consultas.
+
+REGLAS DE INTEGRIDAD
+- Claves foráneas.
+- Restricciones CHECK para estados, precios y calificaciones.
+- Unicidad para evitar duplicados.
+- Timestamps UTC.
+- Definir ON DELETE cuidadosamente.
+- Preferir baja lógica/archivado cuando exista historial o obligación.
+- Transacciones para operaciones relacionadas.
+- Migraciones SQL versionadas y reversibles cuando sea viable.
+- Datos de prueba separados de producción.
+
+======================================================================
+8. SEGURIDAD, PRIVACIDAD Y CUMPLIMIENTO
+======================================================================
+
+- Activar RLS en TODAS las tablas accesibles desde el cliente.
+- Crear políticas de mínimo privilegio.
+- Cliente solo lee/modifica sus propios datos privados.
+- Proveedor solo modifica su perfil y servicios propios.
+- Solicitud visible solo a cliente, proveedor destinatario y administración
+  autorizada.
+- Favoritos y notificaciones privados por usuario.
+- Mensajes visibles solo a participantes.
+- Roles privilegiados nunca asignados desde frontend.
+- Claves service_role solo en entorno servidor seguro; nunca en navegador.
+- Validar entrada en frontend y backend.
+- Limitar tamaño, formato y frecuencia de cargas.
+- Proteger Storage con políticas equivalentes.
+- No guardar documentos de identidad salvo necesidad legal/operativa
+  demostrada y procedimiento seguro.
+- No mostrar teléfono, correo ni dirección sin consentimiento.
+- Geolocalización voluntaria, explicada y revocable.
+- Política de privacidad, términos, tratamiento de datos, cookies si
+  aplican, canales de derechos y eliminación.
+- Considerar Ley 1581 de 2012 y normas colombianas aplicables; solicitar
+  asesoría jurídica antes de lanzamiento comercial.
+- Definir edad mínima y tratamiento de cuentas de menores; no dirigir
+  contratación directa a menores sin revisión legal y salvaguardas.
+- Plan de copias de seguridad y recuperación.
+- Registro y respuesta ante incidentes.
+- No afirmar cumplimiento legal/certificación sin revisión competente.
+
+======================================================================
+9. CALIDAD DE CÓDIGO Y PROHIBICIÓN DE SPAGHETTI CODE
+======================================================================
+
+CALIDAD OBLIGATORIA
+El proyecto debe construirse desde el principio con código limpio,
+mantenible, modular, seguro y testeable. La rapidez no justifica malas
+prácticas.
+
+PROHIBIDO
+- Componentes gigantes que mezclen toda la aplicación.
+- Lógica de negocio, interfaz y acceso a datos mezclados sin criterio.
+- Copiar y pegar bloques de código para resolver lo mismo.
+- Variables o funciones con nombres crípticos.
+- Archivos con responsabilidades múltiples.
+- Condicionales anidados excesivos sin simplificar.
+- Consultas a Supabase repetidas en componentes.
+- Manejo de errores silencioso.
+- Valores secretos hardcodeados.
+- Datos falsos en producción.
+- Dependencias sin justificación.
+- Código muerto, imports sin uso y comentarios obsoletos.
+- Manipulación directa del DOM para evitar React.
+- Estados globales innecesarios.
+- "Any" o desactivación de controles de calidad si se incorpora TypeScript.
+- Ignorar advertencias o pruebas fallidas.
+- Refactorizaciones masivas no solicitadas.
+
+OBLIGATORIO
+- Una responsabilidad principal por componente/módulo.
+- Componentes reutilizables cuando exista repetición real.
+- Separar páginas, componentes, hooks, servicios, utilidades y estilos.
+- Centralizar constantes, rutas y validaciones.
+- Usar async/await con manejo explícito de errores.
+- Mostrar estados loading, error, empty y success.
+- Formularios accesibles y validados.
+- Sanitizar/validar datos según contexto.
+- Mantener funciones pequeñas y legibles.
+- Documentar decisiones no obvias, no comentar cada línea.
+- Mantener consistencia de formato y nombres.
+- Revisar impacto antes de modificar interfaces o contratos.
+- Escribir pruebas para lógica crítica.
+- No duplicar reglas de negocio en varios lugares.
+- Revisar accesibilidad, responsive y seguridad.
+
+ESTRUCTURA ORIENTATIVA
+src/
+  app/             configuración y composición principal
+  assets/          recursos estáticos
+  components/      componentes compartidos
+  features/
+    auth/
+    search/
+    categories/
+    providers/
+    services/
+    requests/
+    favorites/
+    reviews/
+    admin/
+  hooks/
+  lib/             clientes y configuración de librerías
+  services/        acceso a APIs/backend
+  utils/
+  styles/
+  routes/
+  main.jsx
+
+No crear carpetas vacías ni mover todo sin analizar la estructura actual.
+Adoptar esta estructura gradualmente y documentar cambios.
+
+======================================================================
+10. PRUEBAS Y CRITERIOS DE ACEPTACIÓN
+======================================================================
+
+Antes de marcar una tarea como completada:
+1. Revisar diff y archivos modificados.
+2. Ejecutar lint si está configurado.
+3. Ejecutar pruebas unitarias pertinentes.
+4. Ejecutar build de producción.
+5. Probar flujo manual en navegador.
+6. Revisar consola del navegador y terminal.
+7. Probar tamaños de pantalla principales.
+8. Verificar permisos y seguridad cuando se trate de datos.
+9. Confirmar que funcionalidades anteriores siguen funcionando.
+10. Registrar evidencia y resultado.
+
+Pruebas mínimas:
+- Usuario no autenticado no accede a pantallas privadas.
+- Cliente no puede editar datos de otro usuario.
+- Proveedor no puede editar servicios ajenos.
+- Solicitudes solo visibles a partes autorizadas.
+- Formularios rechazan datos inválidos.
+- Imágenes no aceptadas son bloqueadas.
+- Doble envío no crea duplicados.
+- Errores de red se comunican con claridad.
+- La aplicación no expone secretos.
+- RLS se prueba con roles diferentes.
+
+No afirmar "100% probado" si no se ejecutaron las pruebas.
+
+======================================================================
+11. PLAN DE TRABAJO POR FASES Y PUERTAS DE APROBACIÓN
+======================================================================
+
+FASE 0 - DOCUMENTACIÓN Y AUDITORÍA
+- Leer este manual.
+- Auditar código, rutas, dependencias y estado actual.
+- Crear registro de avance y documentación.
+PUERTA: diagnóstico real aprobado por fundadora.
+
+FASE 1 - FUNDACIÓN FRONTEND
+- Estructura mantenible.
+- Diseño responsive.
+- Navegación.
+- Inicio, búsqueda, categorías y registro visual.
+PUERTA: rutas y navegación probadas, sin regresiones.
+
+FASE 2 - DISEÑO UX DETALLADO
+- Flujos de cliente/proveedor/empresa.
+- Formularios y estados.
+- Accesibilidad.
+PUERTA: prototipo y requisitos aprobados.
+
+FASE 3 - BACKEND Y AUTENTICACIÓN
+- Crear proyecto Supabase.
+- Variables de entorno.
+- Auth.
+- perfiles y roles.
+- migraciones iniciales.
+- RLS y pruebas.
+PUERTA: registro/login/recuperación seguros y políticas probadas.
+
+FASE 4 - PROVEEDORES Y EMPRESAS
+- Perfil profesional/comercial.
+- Edición y estado.
+- Zonas y modalidades.
+PUERTA: perfiles guardan y muestran datos correctos con permisos.
+
+FASE 5 - CATEGORÍAS Y SERVICIOS
+- CRUD de servicios.
+- Imágenes y Storage.
+- Moderación básica.
+PUERTA: publicar/editar/pausar y permisos verificados.
+
+FASE 6 - BÚSQUEDA
+- Búsqueda por texto/categoría/ciudad.
+- Filtros y paginación.
+PUERTA: resultados correctos y estados vacíos/error.
+
+FASE 7 - SOLICITUDES Y COTIZACIONES
+- Crear solicitud.
+- Responder/cotizar.
+- Estados y notificaciones.
+PUERTA: flujo completo probado con cuentas de prueba separadas.
+
+FASE 8 - FAVORITOS, RESEÑAS Y REPORTES
+- Favoritos.
+- Reseñas vinculadas a experiencia.
+- Reportes y moderación.
+PUERTA: integridad y permisos comprobados.
+
+FASE 9 - COMUNICACIÓN
+- WhatsApp controlado primero.
+- Chat interno solo después de diseñar seguridad y moderación.
+PUERTA: consentimiento, permisos y controles.
+
+FASE 10 - ADMINISTRACIÓN
+- Roles y panel.
+- Moderación y auditoría.
+PUERTA: acceso privilegiado validado desde backend.
+
+FASE 11 - SEGURIDAD Y PRELANZAMIENTO
+- Pruebas integrales.
+- Accesibilidad.
+- privacidad/legal.
+- backups y monitoreo.
+- rendimiento.
+PUERTA: checklist de lanzamiento aprobado.
+
+FASE 12 - MONETIZACIÓN
+- Validación de disposición a pagar.
+- planes, pagos y webhooks seguros.
+PUERTA: revisión legal, contable y técnica.
+
+FASE 13 - PILOTO JAMUNDÍ/CALI
+- Incorporación de proveedores.
+- pruebas con usuarios reales.
+- soporte y métricas.
+PUERTA: métricas y problemas revisados.
+
+FASE 14 - EXPANSIÓN
+- Nuevas ciudades.
+- operación y soporte escalables.
+PUERTA: capacidad operativa demostrada.
+
+======================================================================
+12. DOCUMENTACIÓN TÉCNICA QUE DEBE MANTENERSE
+======================================================================
+
+Crear y mantener en /docs:
+- 00-INDICE.md: índice y enlaces.
+- 01-MANUAL-MAESTRO.txt: copia de este manual.
+- 02-REQUISITOS.md: requisitos funcionales y no funcionales.
+- 03-FLUJOS-USUARIO.md: flujos por rol.
+- 04-DISENO-UX-UI.md: diseño, tokens, componentes y responsive.
+- 05-ARQUITECTURA.md: estructura, decisiones y diagramas.
+- 06-MODELO-DATOS.md: tablas, relaciones, restricciones e índices.
+- 07-SEGURIDAD-PRIVACIDAD.md: amenazas, RLS, datos y controles.
+- 08-API-CONTRATOS.md: endpoints/servicios y contratos.
+- 09-PRUEBAS.md: estrategia, casos y resultados.
+- 10-PLAN-FASES.md: etapas, dependencias y puertas.
+- 11-DECISIONES-TECNICAS.md: ADR con fecha, contexto y decisión.
+- 12-DESPLIEGUE-RESPALDO.md: entornos, publicación y recuperación.
+- 13-MODELO-NEGOCIO.md: monetización y validación.
+- 14-CHANGELOG.md: cambios por versión.
+- 15-ESTADO-ACTUAL.txt: registro vivo de avances y recuperación.
+- README.md: instalación y ejecución local.
+
+Documentar solo lo que se haya comprobado. Marcar claramente:
+PROPUESTO, EN DESARROLLO, IMPLEMENTADO, PROBADO, APROBADO o BLOQUEADO.
+
+======================================================================
+13. REGISTRO DE AVANCES Y RECUPERACIÓN
+======================================================================
+
+Mantener /docs/15-ESTADO-ACTUAL.txt actualizado al terminar cada tarea.
+Debe contener:
+
+A. Fecha y hora local.
+B. Fase actual.
+C. Última tarea completada.
+D. Tarea en curso.
+E. Próxima tarea exacta.
+F. Archivos creados/modificados/eliminados y motivo.
+G. Comandos ejecutados.
+H. Pruebas ejecutadas y resultados.
+I. Errores encontrados y estado.
+J. Decisiones pendientes de la fundadora.
+K. Dependencias añadidas/actualizadas y motivo.
+L. Migraciones de base de datos aplicadas y pendientes.
+M. Riesgos y bloqueos.
+N. Cómo reanudar exactamente.
+
+REGLA DE RECUPERACIÓN
+Al iniciar una sesión nueva:
+1. Leer este manual completo.
+2. Leer /docs/15-ESTADO-ACTUAL.txt.
+3. Leer /docs/00-INDICE.md y documentos relevantes.
+4. Inspeccionar el estado real del repositorio y Git.
+5. Comparar registro con código actual.
+6. Identificar cambios no registrados.
+7. No repetir tareas ya completadas ni asumir que el registro es correcto
+   sin verificarlo.
+8. Continuar desde la última tarea confirmada.
+9. Si hay error, reproducirlo, identificar causa, corregirlo y ejecutar
+   pruebas de regresión.
+10. Actualizar el registro al terminar.
+
+No borrar historial de errores. Añadir resolución y fecha para conservar
+trazabilidad. No restaurar ni sobrescribir archivos automáticamente.
+
+======================================================================
+14. GIT, RESPALDOS Y CONTROL DE CAMBIOS
+======================================================================
+
+- Usar Git desde etapas tempranas.
+- Crear commits pequeños con mensajes descriptivos.
+- No incluir .env, secretos, credenciales ni datos personales.
+- Mantener .gitignore correcto.
+- Crear rama para cambios grandes cuando proceda.
+- Revisar git status y diff antes de commit.
+- No hacer force push ni borrar ramas sin autorización.
+- No ejecutar reset --hard, clean -fd, checkout destructivo o comandos
+  equivalentes sin explicar el riesgo y obtener autorización.
+- Respaldar base de datos y archivos según plan antes de migraciones
+  destructivas.
+- No subir datos reales de usuarios a repositorios.
+
+======================================================================
+15. PROTOCOLO DE TRABAJO CON LA FUNDADORA
+======================================================================
+
+Para cada tarea:
+1. Leer el manual y estado actual.
+2. Confirmar la tarea y su objetivo.
+3. Inspeccionar el código existente.
+4. Presentar plan breve y archivos afectados.
+5. Señalar riesgos, costos y decisiones requeridas.
+6. Esperar aprobación si el cambio es grande, destructivo o afecta
+   arquitectura, datos, seguridad, pagos o alcance.
+7. Implementar solo la tarea aprobada.
+8. Ejecutar pruebas.
+9. Explicar cómo verificar el resultado.
+10. Actualizar documentación y estado.
+
+Para tareas pequeñas y reversibles puede proceder tras explicar el plan,
+siempre que estén claramente autorizadas por la fundadora.
+
+Si falta información crítica, preguntar una sola pregunta concreta.
+No inventar respuestas.
+
+======================================================================
+16. DEFINICIÓN DE MVP
+======================================================================
+
+El MVP no necesita todas las funciones futuras. Debe demostrar el valor
+central con la menor complejidad segura.
+
+MVP sugerido:
+- Página de inicio.
+- Selección de Jamundí/Cali.
+- Categorías.
+- Registro e inicio de sesión.
+- Perfil básico de cliente.
+- Perfil de proveedor.
+- Publicación de servicios.
+- Búsqueda y filtros esenciales.
+- Ver perfil y contactar/solicitar cotización.
+- Panel sencillo para gestionar solicitudes.
+- Reportar contenido.
+- Administración básica.
+- Políticas de privacidad y términos.
+- RLS y pruebas de seguridad.
+
+Dejar para fases posteriores:
+- Chat interno avanzado.
+- Pagos integrados.
+- Suscripciones automáticas.
+- Publicidad programática.
+- Geolocalización en tiempo real.
+- Aplicaciones móviles nativas.
+- IA de recomendaciones.
+- Multiusuario empresarial avanzado.
+
+======================================================================
+17. DEFINICIÓN DE ÉXITO
+======================================================================
+
+TÉCNICO
+- Aplicación estable, mantenible y segura.
+- Pruebas automatizadas para lógica crítica.
+- Sin errores bloqueantes conocidos.
+- Respaldos y procedimiento de recuperación.
+- Documentación actualizada.
+
+PRODUCTO
+- Personas pueden encontrar servicios.
+- Proveedores pueden publicar y recibir solicitudes.
+- Flujos comprensibles para personas poco expertas en tecnología.
+- Experiencia usable en celular y computador.
+
+NEGOCIO
+- Oferta suficiente en categorías piloto.
+- Solicitudes reales y respondidas.
+- Señales medibles de satisfacción y repetición.
+- Evidencia de disposición a pagar antes de monetizar.
+
+======================================================================
+18. INSTRUCCIÓN FINAL OBLIGATORIA PARA COPILOT
+======================================================================
+
+No programes a ciegas. No improvises arquitectura. No generes grandes
+cantidades de código sin analizar el proyecto. No sacrifiques calidad por
+velocidad.
+
+Este manual es el contrato de producto y desarrollo. Debes consultarlo
+antes de cada tarea y usarlo junto con el registro de estado y el código
+real.
+
+Prioriza código limpio, modular, seguro, accesible, probado y fácil de
+mantener. Evita spaghetti code y malas prácticas desde el primer día.
+
+Si detectas una decisión que contradice este manual, detente y explícalo.
+Si una función no está probada, no la marques como terminada.
+Si ocurre un error, registra el error, conserva el trabajo y reanuda desde
+el último estado confirmado.
+
+La fundadora aprueba las decisiones de producto y conserva el control
+del proyecto, del repositorio y de las cuentas de servicios.
+
+FIN DEL MANUAL MAESTRO

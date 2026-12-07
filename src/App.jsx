@@ -8,6 +8,8 @@ import Icon from './components/Icon.jsx'
 import SearchServicesPage from './pages/SearchServicesPage.jsx'
 import ProfessionalRegistrationPage from './pages/ProfessionalRegistrationPage.jsx'
 import CategoryResultsPage from './pages/CategoryResultsPage.jsx'
+import NotFoundPage from './pages/NotFoundPage.jsx'
+import { toSlug } from './utils/text.js'
 
 const getRoute = () => window.location.hash.replace(/^#/, '') || '/'
 
@@ -33,15 +35,7 @@ function App() {
     { icon: 'special', title: 'Servicios especiales' },
   ]
 
-  const openCategory = ({ title }) => {
-    const slug = title
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/(^-|-$)/g, '')
-    navigate(`/categoria/${slug}`)
-  }
+  const openCategory = ({ title }) => navigate(`/categoria/${toSlug(title)}`)
 
   if (route === '/buscar') {
     return <SearchServicesPage onNavigate={navigate} />
@@ -53,22 +47,13 @@ function App() {
 
   if (route.startsWith('/categoria/')) {
     const slug = route.split('/categoria/')[1]
-    const category = categories.find((item) => {
-      const itemSlug = item.title
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/(^-|-$)/g, '')
-      return itemSlug === slug
-    })
+    const category = categories.find((item) => toSlug(item.title) === slug)
+    if (!category) return <NotFoundPage onNavigate={navigate} />
+    return <CategoryResultsPage category={category} onNavigate={navigate} />
+  }
 
-    return (
-      <CategoryResultsPage
-        category={category || categories[0]}
-        onNavigate={navigate}
-      />
-    )
+  if (route !== '/') {
+    return <NotFoundPage onNavigate={navigate} />
   }
 
   return (
@@ -90,7 +75,9 @@ function App() {
               <p className="section-kicker">Explora por categoría</p>
               <h2 id="categories-title">¿Qué necesitas hoy?</h2>
             </div>
-            <button type="button" className="view-all">Ver todas <Icon name="arrow" size={17} /></button>
+            <button type="button" className="view-all" onClick={() => navigate('/buscar')}>
+              Ver todas <Icon name="arrow" size={17} />
+            </button>
           </div>
           <div className="category-grid">
             {categories.map((category) => (

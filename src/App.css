@@ -203,6 +203,7 @@
   font: inherit;
   font-size: 14px;
   font-weight: 800;
+  white-space: nowrap;
   cursor: pointer;
 }
 .category-grid {
@@ -526,7 +527,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   gap: 12px;
 }
 
-.service-card h2 {
+.service-card h3 {
   margin: 0 0 3px;
   color: var(--ink);
   font-size: 18px;
@@ -777,3 +778,127 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
     grid-column: 1;
   }
 }
+
+/* =============================================
+   MENÚ HAMBURGUESA MÓVIL
+   ============================================= */
+.mobile-menu {
+  position: fixed;
+  top: 68px;
+  left: 0;
+  right: 0;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgba(16, 35, 63, .12);
+  padding: 16px 18px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 100;
+}
+
+.mobile-menu-btn {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  font-size: 15px;
+}
+
+.mobile-menu .outline-button {
+  min-height: 48px;
+}
+
+@media (min-width: 761px) {
+  .mobile-menu { display: none; }
+}
+
+/* =============================================
+   BÚSQUEDA — RESULTADOS Y ESTADO VACÍO
+   ============================================= */
+.results-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.clear-search {
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.empty-results {
+  padding: 56px 24px;
+  text-align: center;
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.empty-results p { margin: 0 0 10px; }
+.empty-results p:last-child { margin: 0; }
+
+.empty-results-link {
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* =============================================
+   PÁGINA 404
+   ============================================= */
+.not-found-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+}
+
+.not-found-body {
+  text-align: center;
+  max-width: 480px;
+}
+
+.not-found-body p {
+  color: var(--muted);
+  font-size: 17px;
+  margin: 0 0 32px;
+  line-height: 1.6;
+}
+
+.not-found-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--navy);
+  color: var(--white);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.not-found-action:hover { filter: brightness(1.1); }
+
+/* =============================================
+   SERVICE CARD — corrección heading h3
+   ============================================= */

@@ -6,7 +6,7 @@ const ServiceCard = ({ service }) => (
     <div className="service-card-content">
       <div className="service-card-heading">
         <div>
-          <h2>{service.name}</h2>
+          <h3>{service.name}</h3>
           <p className="service-profession">{service.profession}</p>
         </div>
         <span className="service-rating" aria-label={`${service.rating} estrellas`}>

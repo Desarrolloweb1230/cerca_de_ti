@@ -5,7 +5,47 @@ Categorías: AÑADIDO · CAMBIADO · CORREGIDO · ELIMINADO · SEGURIDAD · PEND
 
 ---
 
-## [0.1.0] 2026-12-06 — Fundación del frontend y documentación inicial
+## [0.2.0] 2026-12-06 — Fase 1: Fundación del frontend completada
+
+### AÑADIDO
+- `src/pages/NotFoundPage.jsx`: página 404 con diseño consistente, botones "Volver al inicio" e "Ir al inicio".
+- `src/utils/text.js`: utilidades `removeAccents` y `toSlug` centralizadas (DRY).
+- Búsqueda funcional en `/buscar`: filtra por nombre, profesión, descripción y categoría.
+- Normalización de tildes en búsqueda: buscar "educacion" encuentra "Educación y clases".
+- Estado vacío en búsqueda con mensaje amigable y enlace para ver todos.
+- Botón "Limpiar" que resetea el input y los resultados.
+- Menú hamburguesa funcional en móvil: abre/cierra, `aria-expanded`, `role="dialog"`, ícono X.
+- Ícono `close` en `Icon.jsx`.
+- Estado vacío en `CategoryResultsPage` ("Aún no hay servicios en esta categoría").
+
+### CAMBIADO
+- `App.jsx`: importa `NotFoundPage` y `toSlug`; elimina duplicación de slug inline.
+- `App.jsx`: ruta 404 para cualquier ruta desconocida (incluida categoría inválida).
+- `App.jsx`: botón "Ver todas" navega a `/#/buscar`.
+- `Header.jsx`: `href="/"` → `href="#/"` (consistente con hash routing).
+- `Header.jsx`: componente stateful para manejar el menú móvil.
+- `ServiceCard.jsx`: `<h2>` → `<h3>` (jerarquía semántica correcta).
+- `CategoryResultsPage.jsx`: usa `toSlug` centralizado; elimina `categorySlugMap` y `getCategorySlug` duplicados.
+- `App.css`: `white-space: nowrap` en `.view-all`; estilos para mobile-menu, empty-results, not-found, clear-search, `h3` en service-card.
+- `package.json`: `name` → `"cerca-de-ti"`.
+
+### CORREGIDO
+- ERR-001: nombre del paquete corregido.
+- ERR-002: búsqueda en `/buscar` ahora filtra resultados.
+- ERR-003: rutas desconocidas muestran página 404.
+- ERR-006: jerarquía de headings en ServiceCard (h2→h3).
+- ERR-007: "Ver todas" ya no se parte en móvil.
+- ERR-008: `href="#/"` en logo del Header.
+
+### PRUEBAS
+- `npm run lint` → sin errores.
+- `npm run build` → exitoso (30 módulos).
+- Consola navegador → 0 errores en 7 rutas.
+- Búsqueda probada con tildes, sin tildes, vacío y limpiar.
+- Responsive verificado: 390px, 768px, 1280px.
+- Accesibilidad: h3 confirmado en accessibility tree.
+
+
 
 ### AÑADIDO
 - Proyecto React + Vite inicializado con JavaScript.
